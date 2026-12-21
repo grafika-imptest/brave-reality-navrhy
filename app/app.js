@@ -2,7 +2,7 @@
 (function () {
   const Q = new URLSearchParams(location.search);
   const AGENT = 'Braver';
-  const NAMES = { pes: 'Dobrman', rytir: 'Rytíř', kresba: 'Kresba' };
+  const NAMES = { pes: 'Dobrman', rytir: 'Rytíř', kresba: 'Kresba', boss: 'Boss' };
 
   // --- maskot: ?maskot=pes|rytir, pamatuje se
   let m = Q.get('maskot') || localStorage.getItem('br-maskot') || 'pes';
