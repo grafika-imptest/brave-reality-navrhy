@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAVE Reality: Braver pracuje za vaši realitní kancelář</title>
+<meta name="description" content="Systém pro realitní kancelář a makléře s AI pomocníkem Braverem. Ráno přinese návrhy, u každého řekne proč a nic neodešle bez vás. 14 dní zdarma.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{
+  --a:#5C6EE2; --af:#404EA7; --ink:#2C314E;
+  --bg:#F4F5F9; --line:#E2E4EE; --mute:#5E6380; --card:#FFFFFF; --a50:#EEF0FC; --a100:#DDE1F8;
+  --ok:#1F7A4D; --err:#B42318;
+  --r4:4px; --r8:8px; --r12:12px; --rr:9999px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Space Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:16px;top:-64px;z-index:100;background:var(--ink);color:#fff;padding:8px 16px;border-radius:var(--rr);font-weight:700;text-decoration:none}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+
+/* typografie */
+h1{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-1px}
+h2{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.5px}
+h3{font-size:20px;line-height:28px;font-weight:700}
+.lead{font-size:20px;line-height:32px;color:var(--mute)}
+.mute{color:var(--mute)}
+.sec{padding:96px 0}
+.sec__head{max-width:720px;margin-bottom:48px}
+.sec__head .lead{margin-top:16px}
+.hl{color:var(--a)}
+
+/* tlačítka */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--rr);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+.btn--p{background:var(--af);color:#fff}.btn--p:hover{background:var(--ink)}
+.btn--s{background:var(--card);border-color:var(--line);color:var(--ink)}.btn--s:hover{border-color:var(--a)}
+.btn--w{background:#fff;color:var(--ink)}.btn--w:hover{background:var(--a50)}
+.btn--sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn--g{background:none;color:var(--mute);padding:0 12px}.btn--g:hover{color:var(--ink)}
+.todo{display:inline-block;padding:0 8px;border:2px dashed #A9AFD6;border-radius:var(--r4);color:var(--mute);font-weight:500;font-size:14px}
+
+/* hlavička */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(244,245,249,.96);border-bottom:1px solid var(--line)}
+.hdr .w{display:flex;align-items:center;gap:32px;height:72px}
+.hdr__logo img{height:16px;width:auto}
+.hdr nav{display:flex;gap:24px;margin-left:auto}
+.hdr nav a{text-decoration:none;font-weight:500;font-size:14px;color:var(--mute)}
+.hdr nav a:hover{color:var(--ink)}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:var(--r8);border:2px solid var(--line);background:var(--card);color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero .lead{margin-top:24px;max-width:520px}
+.hero__cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero__micro{margin-top:16px;font-size:14px;line-height:20px;color:var(--mute)}
+.stage{position:relative;min-height:520px;background:var(--a);border-radius:var(--r12);padding:32px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.stage__dog{position:absolute;right:16px;top:24px;width:58%;max-width:320px}
+.stage__time{position:absolute;left:32px;top:32px;color:#fff;font-weight:700;font-size:14px;line-height:20px;display:flex;align-items:center;gap:8px}
+.prop{position:relative;background:var(--card);border-radius:var(--r12);padding:20px;box-shadow:0 8px 24px rgba(44,49,78,.24);max-width:420px}
+.prop__kind{display:flex;gap:8px;align-items:center;font-size:12px;line-height:16px;color:var(--mute)}
+.prop__kind b{background:var(--bg);color:var(--ink);padding:2px 8px;border-radius:var(--r4);font-weight:500}
+.prop__t{margin-top:8px;font-weight:700}
+.prop__draft{margin-top:8px;padding:8px 12px;border-left:2px solid var(--a);background:var(--bg);border-radius:0 var(--r4) var(--r4) 0;font-size:14px;line-height:20px}
+.prop__why{margin-top:8px;font-size:14px;line-height:20px;color:var(--mute)}
+.prop__acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.prop__res{display:none;margin-top:16px;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500}
+.prop__res button{margin-left:auto;background:none;border:0;font:inherit;color:var(--af);font-weight:700;cursor:pointer;text-decoration:underline}
+.prop[data-stav="prijato"] .prop__acts,.prop[data-stav="zamitnuto"] .prop__acts{display:none}
+.prop[data-stav="prijato"] .prop__res,.prop[data-stav="zamitnuto"] .prop__res{display:flex}
+.prop[data-stav="prijato"] .prop__res{color:var(--ok)}
+
+/* zásady */
+.rules{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center}
+.rules__dog{background:var(--card);border-radius:var(--r12);border:1px solid var(--line);padding:24px}
+.rules ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:var(--r12);padding:24px;display:flex;flex-direction:column;gap:8px}
+.rules .ico{width:40px;height:40px;border-radius:var(--r8);background:var(--a50);color:var(--af);display:grid;place-items:center}
+
+/* den s Braverem */
+.day{background:var(--ink);color:#fff}
+.day .lead{color:#C9CDE8}
+.day__tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.day__tab{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:var(--rr);border:2px solid #454C74;background:none;color:#fff;font:inherit;font-weight:500;cursor:pointer}
+.day__tab img{width:32px;height:32px;border-radius:var(--rr);background:#fff;object-fit:contain;padding:2px}
+.day__tab span{font-size:12px;line-height:16px;color:#A9AFD6;display:block;text-align:left}
+.day__tab[aria-selected="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.day__tab[aria-selected="true"] span{color:var(--mute)}
+.day__panel{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:start}
+.day__panel[hidden]{display:none}
+.frame{position:relative;background:var(--a);border-radius:var(--r12);padding:40px 0 0 40px;overflow:hidden}
+.frame>img{border-radius:var(--r8) 0 0 0;box-shadow:0 8px 24px rgba(44,49,78,.32);width:115%;max-width:none}
+.day__txt{display:flex;flex-direction:column;gap:16px;padding-top:8px}
+.day__txt img{width:160px}
+.day__txt h3{font-size:24px;line-height:32px}
+.day__txt p{color:#C9CDE8}
+.day__txt ul{padding-left:20px;color:#C9CDE8}
+
+/* karty */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r12);padding:24px;display:flex;flex-direction:column;gap:12px}
+.card .meta{font-size:14px;line-height:20px;color:var(--mute);margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.card a.more{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--af);text-decoration:none}
+.card a.more:hover{text-decoration:underline}
+.card--main{background:var(--af);color:#fff;border-color:var(--af)}
+.card--main .mute,.card--main li{color:#DDE1F8}
+.card--main a.more{color:#fff}
+.tag{align-self:flex-start;padding:2px 10px;border-radius:var(--rr);font-size:12px;line-height:20px;font-weight:700;background:var(--a50);color:var(--af)}
+.card--main .tag{background:#fff}
+.card ul{padding-left:20px;display:grid;gap:4px}
+
+/* funkce se stavem */
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r12);overflow:hidden}
+.feat__legend{display:flex;gap:16px;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid var(--line);font-size:14px;line-height:20px;color:var(--mute)}
+.feat__row{display:grid;grid-template-columns:240px 120px 1fr;gap:24px;padding:16px 24px;border-bottom:1px solid var(--line);align-items:start}
+.feat__row:last-child{border-bottom:0}
+.feat__row b{font-weight:700}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:20px;font-weight:700;padding:0 10px;border-radius:var(--rr);white-space:nowrap}
+.st::before{content:"";width:6px;height:6px;border-radius:var(--rr);background:currentColor}
+.st--ok{background:#E7F4EC;color:var(--ok)}.st--pilot{background:var(--a50);color:var(--af)}.st--prep{background:var(--bg);color:var(--mute)}
+
+/* kroky */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s;list-style:none;padding:0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--r12);padding:24px;display:flex;flex-direction:column;gap:8px}
+.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:var(--rr);background:var(--a);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:8px}
+.steps p{font-size:14px;line-height:20px;color:var(--mute)}
+.migr{margin-top:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 24px;border-radius:var(--r12);background:var(--a50)}
+.migr p{flex:1;min-width:260px}
+
+/* ceník */
+.price{font-size:32px;line-height:40px;font-weight:700;margin-top:4px}
+.price small{font-size:14px;font-weight:500;color:var(--mute)}
+.card--main .price small{color:#DDE1F8}
+.price-note{margin-top:24px;font-size:14px;line-height:20px;color:var(--mute)}
+
+/* FAQ */
+.faq{display:grid;gap:8px;max-width:840px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r12)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{transition:transform .16s}
+.faq details[open] summary .ic{transform:rotate(180deg)}
+.faq details p{padding:0 24px 20px;color:var(--mute)}
+
+/* kontakt */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.banner{background:var(--ink);color:#fff;border-radius:var(--r12);padding:40px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;min-height:100%}
+.banner p{color:#C9CDE8;max-width:360px}
+.banner__links{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.banner__links a{display:inline-flex;align-items:center;gap:12px;font-weight:500;text-decoration:none}
+.banner__links a:hover{text-decoration:underline}
+.banner img{width:220px;align-self:flex-end;margin-top:auto}
+form.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r12);padding:32px;display:grid;gap:16px}
+.f h2{font-size:24px;line-height:32px}
+.fld{display:grid;gap:6px}
+.fld label{font-size:14px;line-height:20px;font-weight:500}
+.fld input,.fld select,.fld textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:var(--r8);padding:10px 12px;min-height:48px}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--a);outline:none}
+.fld .hint{font-size:12px;line-height:16px;color:var(--mute)}
+.fld .er{display:none;align-items:center;gap:6px;font-size:14px;line-height:20px;color:var(--err)}
+.fld.is-err input,.fld.is-err select{border-color:var(--err)}
+.fld.is-err .er{display:flex}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hp{position:absolute;left:-9999px}
+.f__msg{display:none;padding:12px 16px;border-radius:var(--r8);font-size:14px;line-height:20px;font-weight:500}
+.f[data-stav="ok"] .f__msg--ok{display:block;background:#E7F4EC;color:var(--ok)}
+.f[data-stav="chyba"] .f__msg--err{display:block;background:#FDECEA;color:var(--err)}
+.f__gdpr{font-size:12px;line-height:16px;color:var(--mute)}
+
+/* patička */
+.ftr{background:var(--ink);color:#C9CDE8;padding:64px 0 32px;margin-top:96px}
+.ftr .cols{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.ftr h2{font-size:14px;line-height:20px;color:#fff;margin-bottom:12px}
+.ftr ul{list-style:none;padding:0;display:grid;gap:8px;font-size:14px;line-height:20px}
+.ftr a{text-decoration:none}.ftr a:hover{color:#fff;text-decoration:underline}
+.ftr__bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid #454C74;font-size:12px;line-height:16px}
+.ftr__bot img{height:14px;width:auto}
+
+.mnav{display:none}
+@media (max-width:1023px){
+  h1{font-size:40px;line-height:48px} h2{font-size:32px;line-height:40px}
+  .hdr nav,.hdr .btn{display:none} .burger{display:inline-flex}
+  .mnav{position:fixed;inset:72px 0 0;background:var(--bg);z-index:49;padding:24px;flex-direction:column;gap:8px}
+  .mnav.is-open{display:flex}
+  .mnav a{padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500;font-size:20px;line-height:28px}
+  .mnav .btn{margin-top:16px;border:0}
+  .hero .w,.rules,.day__panel,.contact{grid-template-columns:1fr}
+  .rules__dog{max-width:240px}
+  .rules ul,.grid3{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .feat__row{grid-template-columns:1fr auto;gap:8px 16px}
+  .feat__row p{grid-column:1 / -1}
+  .ftr .cols{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:599px){
+  h1{font-size:32px;line-height:40px} h2{font-size:28px;line-height:36px}
+  .lead{font-size:16px;line-height:24px}
+  .sec{padding:64px 0} .hero{padding:40px 0 64px}
+  .stage{min-height:480px;padding:16px} .stage__time{left:16px;top:16px} .stage__dog{width:62%}
+  .steps,.row2{grid-template-columns:1fr}
+  .frame{padding:24px 0 0 24px}
+  .banner,form.f{padding:24px}
+  .ftr .cols{grid-template-columns:1fr 1fr}
+  .hero__cta .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faq summary .ic{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="hdr">
+  <div class="w">
+    <a class="hdr__logo" href="#obsah" aria-label="BRAVE Reality, na začátek"><img src="brave-reality-horizontal-dark.svg" alt="BRAVE Reality" width="160" height="16"></a>
+    <nav aria-label="Hlavní">
+      <a href="#braver">Braver</a><a href="#den">Jak pracuje</a><a href="#co-obsahuje">Co dostanete</a><a href="#cenik">Ceník</a><a href="#otazky">Otázky</a><a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn--p btn--sm" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Otevřít menu"><svg class="ic"><use href="ikony.svg#i-menu"/></svg></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu na telefonu">
+  <a href="#braver">Braver</a><a href="#den">Jak pracuje</a><a href="#co-obsahuje">Co dostanete</a><a href="#cenik">Ceník</a><a href="#otazky">Otázky</a><a href="#kontakt">Kontakt</a>
+  <a class="btn btn--p" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a>
+</nav>
+
+<main id="obsah">
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="w">
+    <div>
+      <h1 id="h1">Pomocník, který pracuje za vaši <span class="hl">realitní kancelář</span></h1>
+      <p class="lead">Seznamte se s Braverem. Ráno projde zakázky a poptávky, přinese návrhy a u každého řekne proč. Odeslat je můžete jen vy.</p>
+      <div class="hero__cta">
+        <a class="btn btn--p" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a>
+        <a class="btn btn--s" href="#kontakt">Domluvit konzultaci</a>
+      </div>
+      <p class="hero__micro">Bez platební karty. Data z dosavadního systému převedeme za vás.</p>
+    </div>
+    <div class="stage" role="group" aria-label="Ukázka: návrh od Bravera">
+      <p class="stage__time"><svg class="ic"><use href="ikony.svg#i-clock"/></svg>Ranní průchod v 6:00</p>
+      <img class="stage__dog" src="maskot/nese.webp" alt="Dobrman Braver nese v tlamě složku s návrhy" width="320" height="320">
+      <article class="prop" id="prop" data-stav="ceka" aria-live="polite">
+        <p class="prop__kind"><b>Follow-up na poptávku</b> Hana Vlčková · horká</p>
+        <p class="prop__t">Odpověď s nabídkou odhadu ceny</p>
+        <p class="prop__draft">„Dobrý den, paní Vlčková, děkuji za doporučení paní Novotné. Rád vám připravím odhad ceny bytu 2+kk v Bohunicích…“</p>
+        <p class="prop__why">Proč: doporučená klientka čeká 104 dní bez reakce.</p>
+        <div class="prop__acts">
+          <button class="btn btn--p btn--sm" type="button" data-p="prijato">Použít text</button>
+          <button class="btn btn--s btn--sm" type="button" data-p="prijato">Upravit</button>
+          <button class="btn btn--g btn--sm" type="button" data-p="zamitnuto">Zamítnout</button>
+        </div>
+        <p class="prop__res"><svg class="ic"><use href="ikony.svg#i-check-circle"/></svg><span data-res>Text je v konceptu e-mailu. Odeslání je na vás.</span><button type="button" data-p="ceka">Vrátit</button></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BRAVER -->
+<section class="sec" id="braver" aria-labelledby="h-braver" style="padding-top:0">
+  <div class="w rules">
+    <div class="rules__dog"><img src="maskot/strez.webp" alt="Dobrman Braver stojí na stráži" width="232" height="232"></div>
+    <div>
+      <div class="sec__head" style="margin-bottom:32px">
+        <h2 id="h-braver">Hlídací pes vaší kanceláře</h2>
+        <p class="lead">Braver je AI pomocník uvnitř BRAVE Reality. Vidí totéž co vy a drží se tří pravidel.</p>
+      </div>
+      <ul>
+        <li><span class="ico"><svg class="ic"><use href="ikony.svg#i-shield"/></svg></span><h3>Nic neodešle sám</h3><p class="mute">Každý e-mail, úkol i změnu připraví jako návrh. Rozhodnete vy.</p></li>
+        <li><span class="ico"><svg class="ic"><use href="ikony.svg#i-help-circle"/></svg></span><h3>Řekne proč</h3><p class="mute">U každého návrhu uvidíte důvod a odkud čerpal: poptávku, zakázku, kalendář.</p></li>
+        <li><span class="ico"><svg class="ic"><use href="ikony.svg#i-target"/></svg></span><h3>Radši pět dobrých</h3><p class="mute">Nezahltí vás. Přinese jen to, co má dnes smysl řešit.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DEN S BRAVEREM -->
+<section class="sec day" id="den" aria-labelledby="h-den">
+  <div class="w">
+    <div class="sec__head">
+      <h2 id="h-den">Jeden pracovní den s Braverem</h2>
+      <p class="lead">Skutečné obrazovky systému. Jména a zakázky na nich jsou ukázková data.</p>
+    </div>
+    <div class="day__tabs" role="tablist" aria-label="Části dne">
+      <button class="day__tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><img src="maskot/nese.webp" alt=""><span>6:00<b style="display:block;font-size:16px;line-height:24px;color:inherit">Ranní přehled</b></span></button>
+      <button class="day__tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><img src="maskot/strez.webp" alt=""><span>9:30<b style="display:block;font-size:16px;line-height:24px;color:inherit">Poptávky</b></span></button>
+      <button class="day__tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><img src="maskot/ceka.webp" alt=""><span>13:00<b style="display:block;font-size:16px;line-height:24px;color:inherit">Zakázky</b></span></button>
+      <button class="day__tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><img src="maskot/ikona.webp" alt=""><span>Kdykoli<b style="display:block;font-size:16px;line-height:24px;color:inherit">Zeptat se</b></span></button>
+    </div>
+
+    <div class="day__panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="frame"><img src="shots/c-prehled.webp" alt="Obrazovka Přehled dne: Braver přinesl tři návrhy ke schválení s tlačítky Přijmout, Upravit a Zamítnout, vpravo nové poptávky a zakázky bez pohybu." width="1520" height="1160" loading="lazy"></div>
+      <div class="day__txt"><h3>Ráno najdete návrhy, ne seznam úkolů</h3><p>V 6:00 Braver projde kalendář, zakázky a poptávky. Na Přehledu dne čekají tři až pět návrhů s důvodem a připraveným textem.</p><ul><li>Přijmout jedním klikem, i z telefonu</li><li>Upravit, než se cokoli stane</li><li>Zamítnout a jít dál</li></ul></div>
+    </div>
+    <div class="day__panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="frame"><img src="shots/c-poptavky.webp" alt="Obrazovka Poptávky: Braver upozorňuje, že tři poptávky nemá nikdo přiřazené přes sto dní, a navrhuje jejich rozdělení mezi makléře." width="1520" height="1160" loading="lazy"></div>
+      <div class="day__txt"><h3>Hlídá, aby žádná poptávka nevychladla</h3><p>Pozná poptávku bez makléře nebo bez odpovědi a navrhne, komu ji přidělit. Poptávku stačí napsat větou, systém z ní vyčte lokalitu, dispozici i cenu.</p></div>
+    </div>
+    <div class="day__panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div class="frame"><img src="shots/c-zakazky.webp" alt="Obrazovka Zakázky: Braver nabízí pracovní režim pro pět zakázek s krokem na dnešek, pod ním karty zakázek s fotkami, fází a dalším krokem." width="1520" height="1160" loading="lazy"></div>
+      <div class="day__txt"><h3>Provede vás zakázkami jednu po druhé</h3><p>Každá zakázka má fáze od náboru po předání. V pracovním režimu Braver ukáže, co chybí a jaký krok je na řadě. Nic nezmění bez vás.</p></div>
+    </div>
+    <div class="day__panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div class="frame"><img src="shots/c-ai.webp" alt="Obrazovka AI agent: rozhovor s Braverem, který shrnuje, co dnes hoří, a vpravo fronta návrhů ke schválení." width="1520" height="1160" loading="lazy"></div>
+      <div class="day__txt"><h3>Zeptejte se na cokoli ze svých dat</h3><p>„Co mám dnes na práci?“ Braver odpoví z vašich zakázek a poptávek a přidá odkazy na zdroje. Platí se AI kredity podle skutečného použití.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRO KOHO -->
+<section class="sec" id="pro-koho" aria-labelledby="h-pro">
+  <div class="w">
+    <div class="sec__head"><h2 id="h-pro">Pro kancelář, makléře i celou síť</h2><p class="lead">Začnete s tím, co potřebujete teď. Když tým poroste, nemusíte nic měnit.</p></div>
+    <div class="grid3">
+      <article class="card"><h3>Realitní kancelář</h3><p class="mute">Vidíte, v jaké fázi je každá zakázka a kolik vynesla kanceláři i makléři. Makléři méně přepisují a víc času mají na klienty.</p><p class="meta">Tarif Kancelář + web kanceláře</p><a class="more" href="#cenik">Ceník pro kancelář <svg class="ic"><use href="ikony.svg#i-arrow-right"/></svg></a></article>
+      <article class="card" id="pro-maklere"><h3>Samostatný makléř</h3><p class="mute">Ráno vám Braver řekne, co dnes udělat. K tomu vlastní web s nabídkami, ze kterého chodí poptávky rovnou k vám. Web makléře dřív nesl název BRAVE Broker.</p><p class="meta">Tarif Makléř + web makléře</p><a class="more" href="https://demo.bravebroker.cz">Ukázka webu makléře <svg class="ic"><use href="ikony.svg#i-external-link"/></svg></a></article>
+      <article class="card"><h3>Sítě a franšízy</h3><p class="mute">Pobočky a franšízy pod jedním účtem, každá s vlastním hospodařením a rozdělením provizí. Nastavení s vámi projdeme osobně.</p><p class="meta">Individuální nabídka</p><a class="more" href="#kontakt">Probrat nastavení pro síť <svg class="ic"><use href="ikony.svg#i-arrow-right"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- CO DOSTANETE -->
+<section class="sec" id="co-obsahuje" aria-labelledby="h-parts" style="padding-top:0">
+  <div class="w">
+    <div class="sec__head"><h2 id="h-parts">Co dostanete v BRAVE Reality</h2><p class="lead">Jeden produkt ze tří částí. Můžete mít jen systém, nebo k němu přidat web.</p></div>
+    <div class="grid3">
+      <article class="card card--main"><span class="tag">Základ</span><h3>Systém pro kancelář a makléře</h3><ul><li>Zakázky od náboru po předání</li><li>Poptávky, párování a úkoly</li><li>Braver: ranní návrhy a texty</li><li>Ekonomika, provize a reporting</li></ul><a class="more" href="https://agent.bravereality.cz/moduly">Všechny moduly systému <svg class="ic"><use href="ikony.svg#i-arrow-right"/></svg></a></article>
+      <article class="card"><span class="tag">Doplněk</span><h3>Web kanceláře</h3><ul class="mute"><li>Nabídka nemovitostí s filtry a hlídacím psem</li><li>Makléři, pobočky, kariéra a blog</li><li>Napojení na realitní systémy</li></ul><a class="more" href="https://www.bravesystem.cz/proc-brave-reality">Detail webu kanceláře <svg class="ic"><use href="ikony.svg#i-arrow-right"/></svg></a></article>
+      <article class="card"><span class="tag">Doplněk · dřív BRAVE Broker</span><h3>Web makléře</h3><ul class="mute"><li>Osobní web s nabídkami a referencemi</li><li>Šablona, kterou naplníte a spustíte sami</li><li>Hosting a aktualizace v ceně</li></ul><a class="more" href="https://demo.bravebroker.cz">Ukázka webu makléře <svg class="ic"><use href="ikony.svg#i-external-link"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- FUNKCE -->
+<section class="sec" id="funkce" aria-labelledby="h-feat" style="padding-top:0">
+  <div class="w">
+    <div class="sec__head"><h2 id="h-feat">Co systém udělá za vás</h2><p class="lead">U každé funkce uvádíme, v jakém je stavu.</p></div>
+    <div class="feat">
+      <p class="feat__legend"><span class="st st--ok">Dostupné</span> běží naostro <span class="st st--pilot">Pilot</span> ověřujeme s prvními kancelářemi <span class="st st--prep">Připravujeme</span> ve vývoji</p>
+      <div class="feat__row"><b>Zakázky na nástěnce</b><span class="st st--ok">Dostupné</span><p class="mute">Každá zakázka má fáze od náboru po předání a systém ukáže, jaký krok je na řadě.</p></div>
+      <div class="feat__row"><b>Poptávky a párování</b><span class="st st--ok">Dostupné</span><p class="mute">Poptávku stačí napsat větou. Systém ohlásí nabídku, která sedí.</p></div>
+      <div class="feat__row"><b>Braver, AI pomocník</b><span class="st st--ok">Dostupné</span><p class="mute">Ranní návrhy, text inzerátu a koncept e-mailu klientovi. Za AI kredity.</p></div>
+      <div class="feat__row"><b>Jsem na prohlídce</b><span class="st st--ok">Dostupné</span><p class="mute">Fotky a diktát z telefonu, z nich zápis a úkoly.</p></div>
+      <div class="feat__row"><b>Ekonomika a provize</b><span class="st st--ok">Dostupné</span><p class="mute">Čistý výsledek zakázky a rozdělení provize. Tarif Kancelář.</p></div>
+      <div class="feat__row"><b>Katastr a odhad ceny</b><span class="st st--pilot">Pilot</span><p class="mute">Výpis z listu vlastnictví a odhad ceny z CEMAP a Valuo u zakázky.</p></div>
+      <div class="feat__row"><b>Klientská zóna</b><span class="st st--prep">Připravujeme</span><p class="mute">Majitel uvidí, jak jeho zakázka postupuje.</p></div>
+      <div class="feat__row"><b>Smlouvy a online podpis</b><span class="st st--prep">Připravujeme</span><p class="mute">Smlouva podle vzoru kanceláře a podpis na dálku.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- JAK ZAČÍT -->
+<section class="sec" id="jak-zacit" aria-labelledby="h-steps" style="padding-top:0">
+  <div class="w">
+    <div class="sec__head"><h2 id="h-steps">Jak začít</h2><p class="lead">Systém běží v prohlížeči na počítači, tabletu i telefonu.</p></div>
+    <ol class="steps">
+      <li><h3>Založíte účet</h3><p>Název kanceláře a kontakt. Po ověření e-mailu běží 14denní zkouška s ukázkovými daty.</p></li>
+      <li><h3>Převedeme vaše data</h3><p>Zakázky, kontakty a fotky z dosavadního systému nebo z Excelu. Obvykle do jednoho dne.</p></li>
+      <li><h3>Braver se rozkouká</h3><p>Druhé ráno už přinese první návrhy z vašich skutečných zakázek a poptávek.</p></li>
+      <li><h3>Přidáte web</h3><p>Pokud chcete, připravíme web kanceláře nebo web makléře ze stejných dat.</p></li>
+    </ol>
+    <div class="migr"><p><b>Přecházíte z jiného systému?</b> Realman, PoskiReal, Urbium, Igluu, RealPad, Excel i CSV. Převod je placená služba s cenou podle rozsahu dat. <span class="todo">OVĚŘIT cenu převodu</span></p><a class="btn btn--s btn--sm" href="#kontakt">Domluvit převod dat</a></div>
+  </div>
+</section>
+
+<!-- CENÍK -->
+<section class="sec" id="cenik" aria-labelledby="h-price" style="padding-top:0">
+  <div class="w">
+    <div class="sec__head"><h2 id="h-price">Ceník BRAVE Reality</h2><p class="lead">Systém platíte měsíčně, web je doplněk. 14 dní zdarma a bez platební karty. Ceny jsou bez DPH.</p></div>
+    <div class="grid3">
+      <article class="card"><h3>Makléř</h3><p class="mute">Pro samostatného makléře na vlastní IČO.</p><p class="price"><span class="todo">CENA</span> <small>/ měsíc</small></p><ul class="mute"><li>Zakázky, poptávky, úkoly a kalendář</li><li>Jsem na prohlídce</li><li>AI kredity v ceně <span class="todo">POČET</span></li></ul><a class="btn btn--s" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a></article>
+      <article class="card card--main"><span class="tag">Nejčastější volba</span><h3>Kancelář</h3><p class="mute">Pro realitní kancelář s týmem.</p><p class="price"><span class="todo" style="color:#fff;border-color:#A9AFD6">CENA</span> <small>/ měsíc + za uživatele</small></p><ul><li>Vše z tarifu Makléř</li><li>Ekonomika, provize a reporting</li><li>Dokumenty a cenová mapa</li></ul><a class="btn btn--w" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a></article>
+      <article class="card"><h3>Sítě a franšízy</h3><p class="mute">Pobočky pod jedním účtem.</p><p class="price">Individuálně</p><ul class="mute"><li>Centrální správa provizí</li><li>Nastavení na míru s naším týmem</li></ul><a class="btn btn--s" href="#kontakt">Napište nám</a></article>
+    </div>
+    <p class="price-note">AI funkce se platí kredity podle skutečného použití. Web makléře, web kanceláře a převod dat: <span class="todo">CENY doplní klient</span>. <a href="https://agent.bravereality.cz/#cenik">Celý ceník a kalkulačka</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="otazky" aria-labelledby="h-faq" style="padding-top:0">
+  <div class="w">
+    <div class="sec__head"><h2 id="h-faq">Časté otázky</h2></div>
+    <div class="faq">
+      <details><summary>Může Braver něco odeslat bez mého vědomí?<svg class="ic"><use href="ikony.svg#i-chevron-down"/></svg></summary><p>Ne. Braver připravuje návrhy. E-mail, úkol nebo změna v zakázce vznikne až po vašem potvrzení a každý přijatý návrh jde vrátit.</p></details>
+      <details><summary>Co se stalo s BRAVE Broker?<svg class="ic"><use href="ikony.svg#i-chevron-down"/></svg></summary><p>BRAVE Broker je teď součástí BRAVE Reality pod názvem web makléře. Stávající weby fungují dál.</p></details>
+      <details><summary>Musím mít web, abych mohl používat systém?<svg class="ic"><use href="ikony.svg#i-chevron-down"/></svg></summary><p>Ne. Systém funguje sám. Web si přidáte, až ho budete chtít.</p></details>
+      <details><summary>Potřebuji na zkoušku platební kartu?<svg class="ic"><use href="ikony.svg#i-chevron-down"/></svg></summary><p>Ne. Prvních 14 dní je zdarma a platební údaje nezadáváte.</p></details>
+      <details><summary>Kde jsou naše data a můžeme si je stáhnout?<svg class="ic"><use href="ikony.svg#i-chevron-down"/></svg></summary><p>Data jsou na serverech v Evropské unii a patří vaší kanceláři. Export všech dat najdete v nastavení.</p></details>
+      <details><summary>Funguje to na mobilu?<svg class="ic"><use href="ikony.svg#i-chevron-down"/></svg></summary><p>Ano, systém běží v prohlížeči telefonu a na plochu si ho přidáte jako aplikaci.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="sec" id="kontakt" aria-labelledby="h-contact" style="padding-top:0">
+  <div class="w contact">
+    <div class="banner">
+      <h2 id="h-contact">Chcete Bravera vidět na vlastních zakázkách?</h2>
+      <p>Ukážeme vám ho na schůzce a poradíme, jestli k němu potřebujete web. Odpovíme rychle.</p>
+      <div class="banner__links">
+        <a href="mailto:obchod@bravesystem.cz"><svg class="ic"><use href="ikony.svg#i-mail"/></svg>obchod@bravesystem.cz</a>
+        <a href="tel:+420733785162"><svg class="ic"><use href="ikony.svg#i-phone"/></svg>+420 733 785 162</a>
+        <a href="https://www.bravesystem.cz/kontakty"><svg class="ic"><use href="ikony.svg#i-calendar"/></svg>Vybrat termín konzultace</a>
+      </div>
+      <img src="maskot/hotovo.webp" alt="Dobrman Braver odpočívá, práce je hotová" width="220" height="140">
+    </div>
+    <form class="f" id="form" novalidate data-stav="">
+      <h2 id="h-form">Máte dotaz k BRAVE Reality?</h2>
+      <p class="mute" style="margin-top:-8px">Ozveme se do druhého pracovního dne.</p>
+      <div class="fld"><label for="zajem">O co máte zájem</label><select id="zajem" name="zajem"><option>Systém pro kancelář a makléře</option><option>Web kanceláře</option><option>Web makléře (dřív BRAVE Broker)</option><option>Systém i web</option><option>Řešení pro síť nebo franšízu</option></select></div>
+      <div class="row2">
+        <div class="fld"><label for="jmeno">Jméno a příjmení *</label><input id="jmeno" name="jmeno" autocomplete="name" required aria-describedby="e-jmeno"><p class="er" id="e-jmeno"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg>Vyplňte jméno.</p></div>
+        <div class="fld"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="er" id="e-email"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg>Zadejte e-mail ve tvaru jmeno@firma.cz.</p></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" autocomplete="tel"><p class="hint">Když ho uvedete, zavoláme dřív.</p></div>
+        <div class="fld"><label for="pocet">Počet makléřů</label><select id="pocet" name="pocet"><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>51 a více</option></select></div>
+      </div>
+      <div class="fld"><label for="zprava">Zpráva</label><textarea id="zprava" name="zprava"></textarea></div>
+      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="f__msg f__msg--ok" role="status">Děkujeme, zprávu máme. Ozveme se do druhého pracovního dne.</p>
+      <p class="f__msg f__msg--err" role="alert">Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo napište na obchod@bravesystem.cz.</p>
+      <button class="btn btn--p" type="submit">Odeslat dotaz</button>
+      <p class="f__gdpr">Odesláním souhlasíte se zpracováním údajů pro odpověď na dotaz. <a href="https://www.bravesystem.cz/">Ochrana soukromí</a></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="w">
+    <div class="cols">
+      <nav aria-labelledby="f1"><h2 id="f1">Reality</h2><ul><li><a href="#obsah">BRAVE Reality</a></li><li><a href="#co-obsahuje">Systém pro kancelář</a></li><li><a href="#co-obsahuje">Web kanceláře</a></li><li><a href="#pro-maklere">Web makléře</a></li><li><a href="#cenik">Ceník</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">Development</h2><ul><li><a href="https://www.bravesystem.cz/">Přehled</a></li></ul></nav>
+      <nav aria-labelledby="f3"><h2 id="f3">Shop</h2><ul><li><a href="https://www.bravesystem.cz/">Přehled</a></li></ul></nav>
+      <nav aria-labelledby="f4"><h2 id="f4">Winery</h2><ul><li><a href="https://www.bravesystem.cz/">Přehled</a></li></ul></nav>
+      <nav aria-labelledby="f5"><h2 id="f5">Rentor</h2><ul><li><a href="https://www.bravesystem.cz/">Přehled</a></li></ul></nav>
+      <nav aria-labelledby="f6"><h2 id="f6">BRAVE</h2><ul><li><a href="https://www.bravesystem.cz/reference">Reference</a></li><li><a href="https://www.bravesystem.cz/kontakty">Kontakty</a></li></ul></nav>
+    </div>
+    <div class="ftr__bot"><img src="brave-reality-horizontal.svg" alt="BRAVE Reality" width="140" height="14"><span>Návrh stránky, verze 3 s maskotem Braver. Ceny a stavy označené čárkovaně ověří klient.</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // karta návrhu v heru
+  const prop = document.getElementById('prop'), res = prop.querySelector('[data-res]');
+  prop.addEventListener('click', e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    prop.dataset.stav = b.dataset.p;
+    res.textContent = b.dataset.p === 'zamitnuto' ? 'Návrh zamítnut. Braver ho už nenabídne.' : 'Text je v konceptu e-mailu. Odeslání je na vás.';
+    if (b.dataset.p === 'ceka') prop.querySelector('.prop__acts button').focus();
+  });
+  // záložky dne
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const sel = t => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => sel(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; sel(n); n.focus(); e.preventDefault();
+    });
+  });
+  // menu na telefonu
+  const bg = document.querySelector('.burger'), mn = document.getElementById('mnav');
+  const close = () => { mn.classList.remove('is-open'); bg.setAttribute('aria-expanded', 'false'); };
+  bg.addEventListener('click', () => { const o = mn.classList.toggle('is-open'); bg.setAttribute('aria-expanded', o); });
+  mn.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); bg.focus(); } });
+  // formulář: validace a simulované odeslání (#chyba ukáže chybu odeslání)
+  const f = document.getElementById('form');
+  f.addEventListener('submit', e => {
+    e.preventDefault(); let first = null;
+    [['jmeno', v => v.trim()], ['email', v => /^\S+@\S+\.\S+$/.test(v)]].forEach(([id, ok]) => {
+      const el = f.elements[id], bad = !ok(el.value);
+      el.closest('.fld').classList.toggle('is-err', bad); el.setAttribute('aria-invalid', bad);
+      if (bad && !first) first = el;
+    });
+    if (first) { first.focus(); return; }
+    const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Odesílám…'; f.dataset.stav = '';
+    setTimeout(() => { btn.disabled = false; btn.textContent = 'Odeslat dotaz'; f.dataset.stav = location.hash === '#chyba' ? 'chyba' : 'ok'; }, 900);
+  });
+})();
+</script>
+</body>
+</html>
