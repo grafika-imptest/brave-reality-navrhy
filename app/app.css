@@ -215,11 +215,15 @@ dialog.drawer::backdrop{background:rgba(44,49,78,.24)}
   .demo{flex-direction:column;align-items:stretch;gap:4px}
   .demo .demo__row{flex:none}
   .demo__row{flex:1 1 140px}
-  .ask{bottom:72px}
-  .toast{bottom:136px}
+  .ask{bottom:96px}
+  .toast{bottom:160px}
 }
 @media (max-width:599px){
   .top .credits{display:none}
+  .top{gap:8px}
+  .top__sp{display:none}
+  .top .search{min-width:0}
+  .top .btn{font-size:0;gap:0;padding:0 8px}
   .agent{flex-direction:column;gap:8px;padding-top:16px}
   .agent__img{width:64px;align-self:flex-start;margin:0}
   [data-maskot=snek] .agent__img{width:82px}
