@@ -188,7 +188,7 @@ dialog.drawer::backdrop{background:rgba(44,49,78,.24)}
 /* ---------- demo bar ---------- */
 .demo{position:fixed;left:8px;bottom:8px;z-index:40;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--ink);color:#fff;border-radius:var(--r12);font-size:12px;line-height:16px;box-shadow:0 8px 24px rgba(44,49,78,.24);width:272px}
 .demo__row{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:var(--r8);padding:2px}
-.demo__row a,.demo__row button{flex:1;min-width:0;text-align:center;height:28px;line-height:28px;border-radius:var(--r4);color:rgba(255,255,255,.72);font-weight:500;font-size:12px}
+.demo__row a,.demo__row button{flex:1 1 auto;min-width:0;text-align:center;height:28px;line-height:28px;border-radius:var(--r4);color:rgba(255,255,255,.72);font-weight:500;font-size:12px}
 .demo__row [aria-current="true"],.demo__row [aria-pressed="true"]{background:#fff;color:var(--ink)}
 .demo__lbl{color:rgba(255,255,255,.56);padding:2px 4px 0}
 .demo__min{position:absolute;top:4px;right:4px;width:20px;height:20px;color:rgba(255,255,255,.6);font-size:14px;line-height:20px}
@@ -222,6 +222,7 @@ dialog.drawer::backdrop{background:rgba(44,49,78,.24)}
   .top .credits{display:none}
   .agent{flex-direction:column;gap:8px;padding-top:16px}
   .agent__img{width:64px;align-self:flex-start;margin:0}
+  [data-maskot=snek] .agent__img{width:82px}
   .ask span,.ask kbd{display:none}
   .ask{padding:0 6px}
 }
