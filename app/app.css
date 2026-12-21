@@ -120,6 +120,9 @@ kbd{font:500 12px/16px "Space Grotesk";padding:2px 6px;border:1px solid var(--li
 .agent{display:flex;gap:20px;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--a);border-radius:var(--r12);padding:16px 20px;position:relative}
 .agent__img{width:88px;flex:none;align-self:flex-end;margin-bottom:-16px}
 .agent__img img{width:100%;height:auto}
+/* šnek je na šířku: širší slot, aby byl opticky stejně velký jako ostatní */
+[data-maskot=snek] .agent__img{width:112px}
+[data-maskot=snek] .mascot-empty img{width:150px}
 .agent__body{flex:1;min-width:0}
 .agent__who{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--mute);font-weight:500}
 .agent__who b{color:var(--a-fill)}
@@ -183,7 +186,7 @@ dialog.drawer::backdrop{background:rgba(44,49,78,.24)}
 .send:disabled{background:var(--line);color:var(--mute-2);cursor:not-allowed}
 
 /* ---------- demo bar ---------- */
-.demo{position:fixed;left:8px;bottom:8px;z-index:40;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--ink);color:#fff;border-radius:var(--r12);font-size:12px;line-height:16px;box-shadow:0 8px 24px rgba(44,49,78,.24);width:232px}
+.demo{position:fixed;left:8px;bottom:8px;z-index:40;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--ink);color:#fff;border-radius:var(--r12);font-size:12px;line-height:16px;box-shadow:0 8px 24px rgba(44,49,78,.24);width:272px}
 .demo__row{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:var(--r8);padding:2px}
 .demo__row a,.demo__row button{flex:1;min-width:0;text-align:center;height:28px;line-height:28px;border-radius:var(--r4);color:rgba(255,255,255,.72);font-weight:500;font-size:12px}
 .demo__row [aria-current="true"],.demo__row [aria-pressed="true"]{background:#fff;color:var(--ink)}
