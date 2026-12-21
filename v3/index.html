@@ -185,6 +185,10 @@ form.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r
 .ftr__bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid #454C74;font-size:12px;line-height:16px}
 .ftr__bot img{height:14px;width:auto}
 
+.ver{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;gap:4px;padding:4px;border-radius:var(--rr);background:var(--ink);box-shadow:0 8px 24px rgba(44,49,78,.24)}
+.ver a{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;border-radius:var(--rr);font-size:14px;line-height:20px;font-weight:700;color:#C9CDE8;text-decoration:none}
+.ver a:hover{color:#fff}
+.ver a[aria-current="page"]{background:var(--a);color:#fff}
 .mnav{display:none}
 @media (max-width:1023px){
   h1{font-size:40px;line-height:48px} h2{font-size:32px;line-height:40px}
@@ -450,6 +454,7 @@ form.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r
   </div>
 </footer>
 
+<nav class="ver" aria-label="Verze návrhu"><a href="../reality.html">Verze 1</a><a href="../v2/index.html">Verze 2</a><a href="index.html" aria-current="page">Verze 3</a></nav>
 <script>
 (() => {
   // karta návrhu v heru
