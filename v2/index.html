@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="cs" data-brand="reality">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAVE Reality: systém a weby pro realitní kanceláře</title>
+<meta name="description" content="Systém, který za realitní kancelář a makléře zakládá nemovitosti, páruje poptávky a hlídá úkoly. K tomu web kanceláře nebo web makléře. 14 dní zdarma.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="preload" as="image" href="assets/layers/s1-scene-3840.webp">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body data-brand="reality" data-mode="cover" data-tone="light">
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 13 16"><path d="M12 14.9999V3H0M12 3L0.75 14.2499" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-pilot" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5 1a4 4 0 010 8z" fill="currentColor"/></symbol>
+  <symbol id="i-soon" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h8v12M8 8h0M8 12h0M8 16h0M16 13h0M16 17h0M2 21h20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="5" cy="19" r="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="19" cy="19" r="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v4M12 11l-6 6M12 11l6 6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9 4v16M15 4v16M6 8h1M11 8h2M11 12h2M17 8h1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-match" viewBox="0 0 24 24"><path d="M7 7a3 3 0 1 0 0 .01M17 17a3 3 0 1 0 0 .01M9.5 9.5l5 5M14 6h4v4M10 18H6v-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2M10 6h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><path d="M12 6c4 0 7-1 7-2s-3-2-7-2-7 1-7 2 3 2 7 2zM5 4v6c0 1 3 2 7 2s7-1 7-2V4M5 10v6c0 1 3 2 7 2s7-1 7-2v-6M5 16v4c0 1 3 2 7 2s7-1 7-2v-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V3h12v18M3 21h18M14 12h1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 20h16M6 16l10-10 3 3-10 10H6zM14 8l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 9v5M10 6v0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 20 20"><path d="M10 2l8 15H2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M10 8v4M10 14v0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<div id="stage-loader" aria-hidden="true"><img src="../assets/brave-reality-horizontal.svg" width="200" height="15" alt=""></div>
+
+<header class="s-header" data-hidden="true">
+  <a class="logo" href="#top" aria-label="BRAVE Reality, zpět na začátek">
+    <img class="on-light" src="assets/brave-reality-horizontal-dark.svg" width="168" height="13" alt="BRAVE Reality">
+    <img class="on-dark" src="../assets/brave-reality-horizontal.svg" width="168" height="13" alt="">
+  </a>
+  <nav class="links" aria-label="Sekce stránky"><a href="#funkce">Funkce</a><a href="#napojeni">Napojení</a><a href="#cenik">Ceník</a><a href="#otazky">Otázky</a></nav>
+  <div class="acts">
+    <a class="btn btn--line" href="#kontakt">Konzultace</a>
+    <a class="btn btn--ink" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet<span class="long">14 dní zdarma</span></a>
+  </div>
+</header>
+
+<main id="obsah">
+<div id="top"></div>
+<!-- Příběh: fixní scéna nad scroll dráhou. Každá scéna = pozadí, střední vrstva, okno se screenshotem, popředí, text. -->
+<div class="stage">
+  <!-- ===== Scéna 1: Úvod ===== -->
+  <section class="scene s1" aria-label="Úvod">
+    <div class="frame">
+      <img class="layer l-scene" src="assets/layers/s1-scene-3840.webp" width="3840" height="2160" alt="">
+    </div>
+    <figure class="win"><img src="assets/app-prehled.webp" width="1280" height="850" alt="Přehled dne v systému BRAVE Reality: úkoly po termínu, prohlídky a nové příležitosti"><figcaption>Ukázková data</figcaption></figure>
+    <div class="frame frame--near"><img class="layer l-near" data-anchor="bottom" src="assets/layers/s1-near-3840.webp" width="3840" height="2160" alt=""></div>
+    <div class="copy">
+      <span class="word"><img class="on-light" src="assets/brave-reality-horizontal-dark.svg" width="200" height="15" alt="BRAVE Reality"></span>
+      <h1>Pomocník, který pracuje za vaši <span class="hl">realitní kancelář</span></h1>
+      <p>Zakládá nemovitosti, páruje poptávky a hlídá úkoly. Vy jen schvalujete.</p>
+      <div class="btn-row"><a class="btn btn--ink" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--line" href="#kontakt">Domluvit konzultaci</a></div>
+      <p class="microcopy">Bez platební karty. Data z dosavadního systému převedeme za vás.</p>
+    </div>
+  </section>
+  <!-- ===== Scéna 2: Ranní přehled ===== -->
+  <section class="scene s2" aria-label="Ranní přehled">
+    <div class="frame">
+      <img class="layer l-scene" src="assets/layers/s2-scene-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer l-mid" data-anchor="bottom" src="assets/layers/s2-mid-3840.webp" width="3840" height="2160" alt="">
+    </div>
+    <figure class="win"><img src="../assets/prehled-tmave.webp" width="1920" height="1200" loading="lazy" alt="Přehled dne v tmavém režimu systému BRAVE Reality"><figcaption>Ukázková data</figcaption></figure>
+    <div class="frame frame--near"><img class="layer l-near" data-anchor="top" src="assets/layers/s2-near-3840.webp" width="3840" height="2160" alt=""></div>
+    <div class="copy">
+      <h2>Ráno otevřete <span class="hl">jednu obrazovku</span></h2>
+      <p>Úkoly po termínu, dnešní prohlídky a nové poptávky na jednom místě. AI pomocník shrne, co je dnes potřeba, a připraví texty inzerátů.</p>
+      <div class="chips"><span class="tag tag--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span><span class="tag tag--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>AI pomocník za AI kredity</span></div>
+    </div>
+  </section>
+  <!-- ===== Scéna 3: Na prohlídce ===== -->
+  <section class="scene s3" aria-label="Na prohlídce">
+    <div class="frame">
+      <img class="layer l-scene" src="assets/layers/s3-scene-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer l-mid" data-anchor="bottom" src="assets/layers/s3-mid-3840.webp" width="3840" height="2160" alt="">
+    </div>
+    <div class="win win--ph win--phone" role="img" aria-label="Zástupný screenshot: modul Jsem na prohlídce na telefonu"><div><strong>[SCREENSHOT]</strong>Jsem na prohlídce, mobil 390 × 844 px, v barvách Reality. Doplní produkt.</div></div>
+    <div class="frame frame--near"><img class="layer l-near" data-anchor="bottom" src="assets/layers/s3-near-3840.webp" width="3840" height="2160" alt=""></div>
+    <div class="copy">
+      <h2>Prohlídku zapíšete <span class="hl">ještě na místě</span></h2>
+      <p>Na telefonu nafotíte a nadiktujete poznámky. Z nich vznikne zápis a úkoly. Měření půdorysu připravujeme.</p>
+      <div class="chips"><span class="tag tag--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span><span class="tag tag--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Měření půdorysu: připravujeme</span></div>
+      <div class="btn-row"><a class="btn btn--line" href="https://agent.bravereality.cz/moduly/jsem-na-prohlidce">Modul Jsem na prohlídce <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+  <!-- ===== Scéna 4: Poptávky ===== -->
+  <section class="scene s4" aria-label="Poptávky">
+    <div class="frame">
+      <img class="layer l-scene" src="assets/layers/s4-scene-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer l-mid" data-anchor="bottom" src="assets/layers/s4-mid-3840.webp" width="3840" height="2160" alt="">
+    </div>
+    <div class="win win--ph" role="img" aria-label="Zástupný screenshot: modul Poptávky"><div><strong>[SCREENSHOT]</strong>Modul Poptávky s párováním, 1280 × 800 px, v barvách Reality. Doplní produkt.</div></div>
+    <div class="frame frame--near"><img class="layer l-near" data-anchor="top" src="assets/layers/s4-near-3840.webp" width="3840" height="2160" alt=""></div>
+    <div class="copy">
+      <h2>Poptávka si najde <span class="hl">svou nabídku</span></h2>
+      <p>Poptávku stačí napsat větou. Systém z ní vyčte lokalitu, dispozici i cenu a ohlásí nabídku, která sedí. Výpis z katastru a odhad ceny ověřujeme s prvními kancelářemi.</p>
+      <div class="chips"><span class="tag tag--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span><span class="tag tag--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Katastr a odhad ceny: pilot</span></div>
+    </div>
+  </section>
+  <!-- ===== Scéna 5: Weby ===== -->
+  <section class="scene s5" aria-label="Weby">
+    <div class="frame">
+      <img class="layer l-scene" src="assets/layers/s5-scene-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer l-mid" data-anchor="bottom" src="assets/layers/s5-mid-3840.webp" width="3840" height="2160" alt="">
+    </div>
+    <figure class="win win--a"><img src="../assets/web-kancelare.webp" width="1280" height="800" loading="lazy" alt="Nabídka nemovitostí s filtry na webu realitní kanceláře AC Real"><figcaption>Web kanceláře AC Real</figcaption></figure>
+    <figure class="win win--b"><img src="../assets/web-maklere.webp" width="1280" height="800" loading="lazy" alt="Úvodní stránka ukázkového webu makléře"><figcaption>Ukázka webu makléře</figcaption></figure>
+    <div class="frame frame--near"><img class="layer l-near" data-anchor="bottom" src="assets/layers/s5-near-3840.webp" width="3840" height="2160" alt=""></div>
+    <div class="copy">
+      <h2>Web kanceláře i makléře <span class="hl">ze stejných dat</span></h2>
+      <p>Nabídky na webu se berou přímo ze systému. Web makléře dřív nesl název BRAVE Broker a stávající weby fungují dál.</p>
+      <div class="btn-row"><a class="btn btn--line" href="https://demo.bravebroker.cz/">Ukázka webu makléře <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+  <!-- ===== Scéna 6: Vyzkoušejte ===== -->
+  <section class="scene s6" aria-label="Vyzkoušejte">
+    <div class="frame">
+      <img class="layer l-scene" src="assets/layers/s6-scene-3840.webp" width="3840" height="2160" alt="">
+      <img class="layer l-mid" data-anchor="side" src="assets/layers/s6-mid-3840.webp" width="3840" height="2160" alt="">
+    </div>
+    
+    <div class="frame frame--near"><img class="layer l-near" data-anchor="bottom" src="assets/layers/s6-near-3840.webp" width="3840" height="2160" alt=""></div>
+    <div class="copy copy--dark">
+      <h2>Vyzkoušejte to <span class="hl">na vlastních zakázkách</span></h2>
+      <p>14 dní zdarma, bez platební karty. Data z dosavadního systému převedeme za vás.</p>
+      <div class="btn-row"><a class="btn btn--ink" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn--line" href="#cenik">Ceník a funkce</a></div>
+    </div>
+  </section>
+</div>
+<div id="track" aria-hidden="true"></div>
+
+<!-- Brandové sekce převzaté z verze 1 (CMS typy stejné jako ve verzi 1) -->
+<div class="after">
+<section id="funkce" aria-labelledby="h-features">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-features">Co systém <span class="accent">udělá za vás</span></h2>
+      <p>U každé funkce uvádíme, v jakém je stavu. Detail najdete na stránce modulu.</p>
+    </div>
+    <div class="legend" aria-label="Vysvětlivky štítků">
+      <div><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span> běží naostro</div>
+      <div><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span> ověřujeme s prvními kancelářemi</div>
+      <div><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span> ve vývoji</div>
+    </div>
+    <div class="features">
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-board"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span></div></div>
+        <h3>Zakázky na nástěnce</h3>
+        <p>Každá zakázka má fáze od náboru po předání a systém ukáže, jaký krok je na řadě.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/zakazky">Modul Zakázky <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-match"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span></div></div>
+        <h3>Poptávky a párování</h3>
+        <p>Poptávku stačí napsat větou. Systém z ní vyčte lokalitu, dispozici i cenu a ohlásí nabídku, která sedí.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/poptavky">Modul Poptávky <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-spark"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span><span class="plan">za AI kredity</span></div></div>
+        <h3>AI pomocník</h3>
+        <p>Ráno shrne, co je dnes potřeba. Připraví text inzerátu a koncept e-mailu klientovi, vy ho jen schválíte.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/ai-agent">Modul AI agent <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span></div></div>
+        <h3>Jsem na prohlídce</h3>
+        <p>Na telefonu nafotíte a nadiktujete poznámky. Z nich vznikne zápis a úkoly. Měření půdorysu připravujeme.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/jsem-na-prohlidce">Modul Jsem na prohlídce <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-coins"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span><span class="plan">tarif Kancelář</span></div></div>
+        <h3>Ekonomika a provize</h3>
+        <p>Čistý výsledek každé zakázky, rozdělení provize mezi makléře a kancelář a přehled výkonu týmu.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/ekonomika">Modul Ekonomika <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-map"/></svg></div><div class="badges"><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></div></div>
+        <h3>Katastr a odhad ceny</h3>
+        <p>Výpis z listu vlastnictví a odhad ceny z CEMAP a Valuo přímo u zakázky.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/katastr-a-lv">Modul Katastr a LV <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-door"/></svg></div><div class="badges"><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></div></div>
+        <h3>Klientská zóna</h3>
+        <p>Majitel nemovitosti uvidí, jak jeho zakázka postupuje, a stáhne si dokumenty sám.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/klientska-zona">Modul Klientská zóna <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-sign"/></svg></div><div class="badges"><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></div></div>
+        <h3>Smlouvy a online podpis</h3>
+        <p>Smlouva podle vzoru vaší kanceláře a podpis rezervační smlouvy na dálku.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/ai-smlouvy-a-online-podpis">Modul Smlouvy a podpis <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6 | CMS: pageIntegrations (místo log seznam se stavem) ===== -->
+<section id="napojeni" aria-labelledby="h-int">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-int">Napojení na portály, <span class="accent">katastr a účetnictví</span></h2>
+      <p>Uvádíme jen to, co běží, a u ostatního, kde jsme.</p>
+    </div>
+    <div class="int-groups">
+      <div class="card int-group">
+        <h3><span class="icon icon--sm"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>Realitní portály</h3>
+        <ul class="int-list">
+          <li><span class="name">Sreality.cz<small>v testovacím režimu</small></span><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></li>
+          <li><span class="name">iDNES Reality</span><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></li>
+          <li><span class="name">Reality.cz</span><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></li>
+          <li><span class="name">Vlastní web kanceláře a makléře</span><span class="status status--todo">[STAV – ověří produkt]</span></li>
+        </ul>
+      </div>
+      <div class="card int-group">
+        <h3><span class="icon icon--sm"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>Registry a odhady</h3>
+        <ul class="int-list">
+          <li><span class="name">Katastr nemovitostí<small>výpis LV</small></span><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></li>
+          <li><span class="name">CEMAP</span><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></li>
+          <li><span class="name">Valuo</span><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></li>
+        </ul>
+      </div>
+      <div class="card int-group">
+        <h3><span class="icon icon--sm"><svg aria-hidden="true"><use href="#i-bank"/></svg></span>Účetnictví a banka</h3>
+        <ul class="int-list">
+          <li><span class="name">Pohoda, Money S3<small>export dat</small></span><span class="status status--todo">[STAV – ověří produkt]</span></li>
+          <li><span class="name">Bankovní účet<small>párování plateb</small></span><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></li>
+        </ul>
+      </div>
+      <div class="card int-group">
+        <h3><span class="icon icon--sm"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>Pošta a kalendáře</h3>
+        <ul class="int-list">
+          <li><span class="name">Gmail, Outlook</span><span class="status status--todo">[STAV – ověří produkt]</span></li>
+          <li><span class="name">Google, Apple a Outlook kalendář</span><span class="status status--todo">[STAV – ověří produkt]</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7 | CMS: pageConnections (číslovaný seznam z /proc-brave-reality) ===== -->
+<section id="migrace" aria-labelledby="h-mig">
+  <div class="container"><div class="section-head">
+      <h2 id="h-mig">Přechod z jiného systému <span class="accent">uděláme za vás</span></h2>
+      <p>Převod dat je placená služba s individuální cenou podle rozsahu dat. Obvykle je hotový do jednoho dne od předání dat. <span class="todo">[OVĚŘIT – cena převodu, analýza navrhuje „zatím zdarma“]</span></p>
+    </div></div>
+  <div class="container migrate">
+    <div class="intro">
+      
+      <p>Data umíme převést z těchto systémů:</p>
+      <ul class="chips" aria-label="Systémy, ze kterých převádíme data">
+        <li class="chip">Realman</li><li class="chip">PoskiReal</li><li class="chip">Urbium</li><li class="chip">Igluu</li><li class="chip">RealPad</li><li class="chip">Excel a CSV</li>
+      </ul>
+      <div class="btn-row" style="margin-top:32px"><a class="btn btn--ghost" href="#kontakt">Domluvit převod dat</a></div>
+    </div>
+    <ol class="numbered">
+      <li><span class="n" aria-hidden="true">1</span><div><strong>Pošlete nám export</strong>Ze současného systému nebo tabulku. Pomůžeme, jak export získat.</div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><strong>Namapujeme pole a ohlídáme duplicity</strong>Nemovitosti, zakázky, kontakty, dokumenty a fotky.</div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><strong>Zkontrolujete výsledek</strong>Ukázková data smažete jedním tlačítkem a pracujete se svými.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 8 | CMS: pageSimplePricing + pageExtensionsPricing (ceny jsou ZÁSTUPNÉ) ===== -->
+<section id="cenik" aria-labelledby="h-price">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-price">Ceník <span class="accent">BRAVE Reality</span></h2>
+      <p>Systém platíte měsíčně, web je doplněk. Prvních 14 dní zkoušíte zdarma a bez platební karty. Ceny jsou bez DPH.</p>
+    </div>
+    <div class="pricing">
+      <article class="card price-card">
+        <h3>Makléř</h3>
+        <p class="for">Pro samostatného makléře na vlastní IČO</p>
+        <p class="price"><span class="todo">[CENA – doplní klient]</span> <small>/ měsíc bez DPH</small></p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Zakázky, poptávky, úkoly a kalendář</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Jsem na prohlídce a Lovec nabídek</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI kredity v ceně <span class="todo">[POČET]</span></li>
+        </ul>
+        <a class="btn btn--primary" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a>
+      </article>
+      <article class="card price-card price-card--featured">
+        <h3>Kancelář</h3>
+        <p class="for">Pro realitní kancelář s týmem</p>
+        <p class="price"><span class="todo">[CENA – doplní klient]</span> <small>/ měsíc bez DPH</small></p>
+        <p class="for">+ <span class="todo">[CENA]</span> za každého dalšího uživatele, s množstevní slevou</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vše z tarifu Makléř</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ekonomika, provize, reporting a analytika</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Dokumenty a cenová mapa</li>
+        </ul>
+        <a class="btn btn--primary" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a>
+      </article>
+      <article class="card price-card">
+        <h3>Sítě a franšízy</h3>
+        <p class="for">Pro velké týmy, pobočky a franšízy</p>
+        <p class="price">Individuální cena</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pobočky pod jedním účtem</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Centrální správa provizí</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Nastavení na míru s naším týmem</li>
+        </ul>
+        <a class="btn btn--ghost" href="#kontakt">Napište nám</a>
+      </article>
+    </div>
+    <div class="ext">
+      <table>
+        <caption>Web k systému</caption>
+        <thead><tr><th scope="col">Doplněk</th><th scope="col">Jednorázově</th><th scope="col">Měsíčně</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Web makléře<small style="display:block;color:var(--brave-gray-400);font-weight:400">dřív BRAVE Broker</small></th><td data-label="Jednorázově"><span class="todo">[CENA – doplní klient]</span></td><td data-label="Měsíčně"><span class="todo">[CENA – doplní klient]</span></td></tr>
+          <tr><th scope="row">Web kanceláře</th><td data-label="Jednorázově"><span class="todo">[CENA – doplní klient]</span></td><td data-label="Měsíčně"><span class="todo">[CENA – doplní klient]</span></td></tr>
+          <tr><th scope="row">Převod dat z jiného systému</th><td data-label="Jednorázově"><span class="todo">[CENA – doplní klient]</span></td><td data-label="Měsíčně">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pricing-foot">
+      <p>AI funkce se platí kredity podle skutečného použití.</p>
+      <a class="link-arrow" href="https://agent.bravereality.cz/#cenik">Celý ceník a kalkulačka <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9 | CMS: homepage-reference-extract ===== -->
+<section id="reference" aria-labelledby="h-ref">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-ref">Weby realitních kanceláří <span class="accent">na BRAVE Reality</span></h2>
+      <p>Projekty, které jsme postavili pro realitní kanceláře a sítě.</p>
+    </div>
+    <div class="refs">
+      <a class="ref" href="/reference/ac-real">
+        <div class="img"><img src="../assets/ref-ac-real.png" width="452" height="440" loading="lazy" alt="Ukázka webu realitní kanceláře AC Real"></div>
+        <span class="kind">Realitní kancelář</span>
+        <h3>AC Real <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+        <p>Developerské projekty, kompletní grafika, marketing</p>
+      </a>
+      <a class="ref" href="/reference/reality-instyle">
+        <div class="img"><img src="../assets/ref-reality-instyle.png" width="529" height="440" loading="lazy" alt="Ukázka webu realitní kanceláře Reality inStyle"></div>
+        <span class="kind">Realitní kancelář</span>
+        <h3>Reality inStyle <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+        <p>CRM integrace, developerský prodej</p>
+      </a>
+      <a class="ref" href="/reference/next-reality">
+        <div class="img"><img src="../assets/ref-next-reality.png" width="609" height="440" loading="lazy" alt="Ukázka webu franšízové sítě NEXT REALITY"></div>
+        <span class="kind">Franšízová síť</span>
+        <h3>NEXT REALITY <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+        <p>Systémové řešení, vývoj na míru, automatizace</p>
+      </a>
+      <a class="ref" href="/reference/royal-reality-vision">
+        <div class="img"><img src="../assets/ref-royal-reality-vision.png" width="585" height="440" loading="lazy" alt="Ukázka webu realitní kanceláře Royal Reality Vision"></div>
+        <span class="kind">Prémiová realitní kancelář</span>
+        <h3>Royal Reality Vision <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+        <p>Originální design, CRM integrace</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10 | NOVÝ TYP SEKCE: pageFaq (akordeon details/summary, funguje bez JS) ===== -->
+<section id="otazky" aria-labelledby="h-faq">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-faq">Časté <span class="accent">otázky</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Co se stalo s BRAVE Broker?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>BRAVE Broker je teď součástí BRAVE Reality pod názvem web makléře. Stávající weby fungují dál. K webu si nově můžete přidat i systém pro práci s nabídkami a poptávkami.</p></div>
+      </details>
+      <details>
+        <summary>Musím mít web, abych mohl používat systém?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Ne. Systém funguje sám. Web kanceláře nebo web makléře si přidáte, až ho budete chtít.</p></div>
+      </details>
+      <details>
+        <summary>Potřebuji na zkoušku platební kartu?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Ne. Prvních 14 dní je zdarma a platební údaje nezadáváte.</p></div>
+      </details>
+      <details>
+        <summary>Co se stane po 14 dnech zdarma?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Vyberete si tarif a pokračujete se stejnými daty. Pokud tarif nevyberete, účet se zamkne a data držíme ještě 30 dní, abyste si je mohli stáhnout. <span class="todo">[OVĚŘIT – pravidlo 30 dní a způsob platby]</span></p></div>
+      </details>
+      <details>
+        <summary>Jak probíhá přechod z mého systému?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Pošlete nám export z dosavadního systému nebo tabulku. Data převedeme, obvykle do jednoho dne od jejich předání. Převod je placená služba s cenou podle rozsahu dat.</p></div>
+      </details>
+      <details>
+        <summary>Kde jsou naše data a můžeme si je stáhnout?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Data jsou na serverech v Evropské unii a patří vaší kanceláři. Export všech dat najdete v nastavení.</p></div>
+      </details>
+      <details>
+        <summary>Funguje to na mobilu?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Ano, systém běží v prohlížeči telefonu a na plochu si ho přidáte jako aplikaci. Samostatnou mobilní aplikaci připravujeme.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11 | CMS: homepage-contact-entity-banner + contact-form-block ===== -->
+<section id="kontakt" aria-labelledby="h-contact">
+  <div class="container">
+    <div class="contact-banner">
+      <div>
+        <h2 id="h-contact">Chcete systém vidět na vlastních zakázkách?</h2>
+        <p style="margin-top:16px">Ukážeme vám ho na schůzce a poradíme, jestli k němu potřebujete web. Odpovíme rychle a bez korporátní vaty.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:obchod@bravesystem.cz"><span>obchod@bravesystem.cz</span><span>Napsat e-mail</span></a>
+        <a href="tel:+420733785162"><span>+420 733 785 162</span><span>Zavolat</span></a>
+        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3YPHO0ogfg1dgO_dm6Bsux3kVEgK4qJllWKxg9vxyC70O3zIt_C-mRFT3H1lxbwAZU2e2nFOfD" target="_blank" rel="noopener"><span>Vybrat termín konzultace</span><span>Otevře kalendář</span></a>
+      </div>
+    </div>
+
+    <div class="form-block" id="contact-form">
+      <div class="intro">
+        <h2 id="h-form">Máte dotaz k BRAVE Reality?</h2>
+        <p>Napište nám a ozveme se do druhého pracovního dne.</p>
+        <img class="form-illu" src="../assets/predani-klicu.webp" width="1200" height="586" loading="lazy" alt="">
+      </div>
+      <form novalidate aria-labelledby="h-form" id="rForm">
+        <div class="field">
+          <label for="f-zajem">O co máte zájem</label>
+          <select id="f-zajem" name="zajem">
+            <option value="">Nevybráno</option>
+            <option>Systém pro kancelář a makléře</option>
+            <option>Web kanceláře</option>
+            <option>Web makléře (dřív BRAVE Broker)</option>
+            <option>Systém i web</option>
+            <option>Řešení pro síť nebo franšízu</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-jmeno">Jméno a příjmení *</label>
+            <input id="f-jmeno" name="jmeno" autocomplete="name" required aria-describedby="e-jmeno">
+            <p class="err" id="e-jmeno" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg>Vyplňte prosím jméno.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail *</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+            <p class="err" id="e-email" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg>Zadejte e-mail ve tvaru jmeno@domena.cz.</p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-tel">Telefon</label>
+            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="h-tel">
+            <p class="hint" id="h-tel">Nepovinné. Když ho uvedete, zavoláme dřív.</p>
+          </div>
+          <div class="field">
+            <label for="f-pocet">Počet makléřů</label>
+            <select id="f-pocet" name="pocet">
+              <option value="">Nevybráno</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>51 a více</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-zprava">Vaše zpráva</label>
+          <textarea id="f-zprava" name="zprava"></textarea>
+        </div>
+        <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="gdpr">Údaje použijeme jen k odpovědi na váš dotaz. Více v <a href="/zpracovani-osobnich-udaju">zásadách zpracování osobních údajů</a>.</p>
+        <div><button class="btn btn--primary" type="submit">Odeslat dotaz <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <div class="form-status form-status--ok" role="status" hidden id="f-ok"><svg aria-hidden="true" style="color:var(--brave-success-100)"><use href="#i-check"/></svg><span>Děkujeme, dotaz jsme přijali. Ozveme se do druhého pracovního dne.</span></div>
+        <div class="form-status form-status--err" role="alert" hidden id="f-err"><svg aria-hidden="true" style="color:var(--brave-error)"><use href="#i-alert"/></svg><span>Dotaz se nepodařilo odeslat. Zkuste to prosím znovu, nebo napište na <a href="mailto:obchod@bravesystem.cz">obchod@bravesystem.cz</a>.</span></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PATIČKA: globální šablona (sloupec Broker odstraněn) ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <nav aria-labelledby="ft-reality"><h2 id="ft-reality">Reality</h2>
+        <a href="/reality">BRAVE Reality</a><a href="/reality#co-obsahuje">Systém pro kancelář</a><a href="/proc-brave-reality">Web kanceláře</a><a href="/reality#pro-maklere">Web makléře</a><a href="/reality#cenik">Ceník</a><a href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet zdarma</a>
+      </nav>
+      <nav aria-labelledby="ft-dev"><h2 id="ft-dev">Development</h2>
+        <a href="/development">BRAVE Development</a><a href="/web-developerskeho-projektu">Web projektu</a><a href="/cenik-pro-developerske-projekty">Ceník</a>
+      </nav>
+      <nav aria-labelledby="ft-shop"><h2 id="ft-shop">Shop</h2>
+        <a href="/shop">BRAVE Shop</a><a href="/funkce-brave-shopu">Funkce shopu</a><a href="/cenik-brave-shop">Ceník</a>
+      </nav>
+      <nav aria-labelledby="ft-winery"><h2 id="ft-winery">Winery</h2>
+        <a href="/winery">BRAVE Winery</a><a href="/funkce-brave-winery">Funkce</a><a href="/cenik-winery">Ceník</a>
+      </nav>
+      <nav aria-labelledby="ft-rentor"><h2 id="ft-rentor">Rentor</h2>
+        <a href="/rentor">BRAVE Rentor</a><a href="/funkce-systemu">Funkce systému</a><a href="/cenik-rentor">Ceník</a>
+      </nav>
+      <nav aria-labelledby="ft-brave"><h2 id="ft-brave">BRAVE</h2>
+        <a href="/blog">Blog</a><a href="/reference">Reference</a><a href="/kontakty">Kontakty</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <img src="../assets/brave-reality-horizontal.svg" width="176" height="14" alt="BRAVE Reality">
+      <nav aria-label="Právní informace"><a href="/zpracovani-osobnich-udaju">Ochrana soukromí</a><a href="/obchodnipodminky">Obchodní podmínky</a></nav>
+      <span>© 2026 BRAVE System</span>
+    </div>
+  </div>
+</footer>
+</div>
+</main>
+<nav class="ver" aria-label="Verze návrhu"><a href="../reality.html">Verze 1</a><a href="index.html" aria-current="page">Verze 2</a><a href="varianty.html">Varianty hero</a></nav>
+<script src="app.js"></script>
+</body>
+</html>

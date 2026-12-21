@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braver, AI agent · BRAVE Reality agent (návrh UI)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.main.ai{max-width:none;padding:0;height:calc(100vh - 64px);display:grid;grid-template-columns:272px minmax(0,1fr) 376px}
+.conv{border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;padding:16px 12px;gap:8px;overflow:auto}
+.conv .btn{justify-content:flex-start}
+.conv .search{flex:none;max-width:none}
+.conv__l{font-size:12px;line-height:16px;color:var(--mute-2);font-weight:500;padding:12px 8px 4px}
+.conv a.it{display:block;padding:8px 12px;border-radius:var(--r8)}
+.conv a.it:hover{background:var(--bg)}
+.conv a.it[aria-current="true"]{background:var(--a-50)}
+.conv a.it b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv a.it small{font-size:12px;line-height:16px;color:var(--mute)}
+.chat{display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+.chat__h{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line-2);background:var(--surface)}
+.chat__h img{width:40px;height:40px;object-fit:contain}
+.chat__h div{flex:1}
+.chat__b{flex:1;overflow:auto;padding:24px}
+.thread{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.msg-u{align-self:flex-end;max-width:80%;background:var(--a-fill);color:#fff;padding:12px 16px;border-radius:var(--r12) var(--r12) var(--r4) var(--r12)}
+.msg-a{display:flex;gap:12px;align-items:flex-start}
+.msg-a > img{width:32px;height:32px;object-fit:contain;flex:none;margin-top:4px}
+.msg-a__c{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r4) var(--r12) var(--r12) var(--r12);padding:16px}
+.trace{font-size:12px;line-height:16px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.msg-a__c h3{font-size:14px;line-height:20px;font-weight:700;margin:12px 0 4px}
+.msg-a__c ul{padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.src{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.src a{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:var(--r4);background:var(--bg);font-size:12px;font-weight:500;color:var(--a-fill)}
+.chat .composer{background:var(--surface)}
+.chat .composer__box,.chat .composer .hint{max-width:720px;margin-left:auto;margin-right:auto}
+.queue{border-left:1px solid var(--line);background:var(--surface);overflow:auto;display:flex;flex-direction:column}
+.queue__h{display:flex;gap:12px;align-items:flex-end;padding:16px 20px;border-bottom:1px solid var(--line-2)}
+.queue__h img{width:72px;height:auto;margin-bottom:-16px}
+.queue__b{padding:16px 20px;display:flex;flex-direction:column}
+.rules{font-size:12px;line-height:16px;color:var(--mute);padding:16px 20px;border-top:1px solid var(--line-2);margin-top:auto;display:flex;gap:8px}
+@media (max-width:1279px){.main.ai{grid-template-columns:minmax(0,1fr) 340px}.conv{display:none}}
+@media (max-width:899px){.main.ai{grid-template-columns:1fr;height:auto}.queue{border-left:0;border-top:1px solid var(--line)}.chat{min-height:calc(100vh - 64px)}}
+</style>
+</head>
+<body data-page="ai">
+<main class="main ai" id="obsah">
+  <aside class="conv" aria-label="Konverzace">
+    <a class="btn btn--s" href="ai.html?stav=prazdno"><svg class="ic ic-16"><use href="ikony.svg#i-edit"/></svg>Nová konverzace</a>
+    <a class="btn btn--g" href="#" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-sync"/></svg>Automatizace</a>
+    <label class="search" style="margin-top:8px"><svg class="ic ic-16"><use href="ikony.svg#i-search"/></svg><span class="sr">Hledat v konverzacích</span><input type="search" placeholder="Hledat v konverzacích"></label>
+    <div class="conv__l">Dnes</div>
+    <a class="it" href="ai.html" aria-current="true"><b>Co mám dnes na práci?</b><small>21. 12.</small></a>
+    <div class="conv__l">Tento týden</div>
+    <a class="it" href="#" data-todo><b>Které zakázky stojí přes 60 dní</b><small>18. 12.</small></a>
+    <a class="it" href="#" data-todo><b>Text inzerátu pro vilu v Pezinku</b><small>17. 12.</small></a>
+  </aside>
+
+  <section class="chat" aria-label="Konverzace s agentem">
+    <div class="chat__h"><img data-pose="ikona" alt=""><div><b data-agent-name>Braver</b><div class="small mute">AI agent kanceláře · vidí to, co ty</div></div><a class="credits" href="#" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-lightning"/></svg><b class="num">19 622,9</b><span>kreditů</span></a></div>
+
+    <div class="chat__b">
+      <!-- prázdná konverzace -->
+      <div data-s="prazdno" class="thread" style="justify-content:center;min-height:100%">
+        <div class="mascot-empty"><img data-pose="ceka" alt="" style="width:160px"><div class="h2">S čím pomůžu?</div><p>Vidím zakázky, poptávky, kalendář i kontakty. Akci provedu až po tvém potvrzení.</p></div>
+        <div class="chips">
+          <button class="chip" data-chip>Co mám dnes na práci?</button>
+          <button class="chip" data-chip>Kdo má dnes narozeniny?</button>
+          <button class="chip" data-chip>Co mám po termínu?</button>
+          <button class="chip" data-chip>Které zakázky stojí?</button>
+          <button class="chip" data-chip>Pošli mi seznam úkolů e-mailem</button>
+        </div>
+      </div>
+
+      <!-- probíhající konverzace -->
+      <div data-s="data" class="thread">
+        <div class="msg-u" data-q>Co mám dnes na práci?</div>
+        <div class="msg-a"><img data-pose="ikona" alt="">
+          <div class="msg-a__c">
+            <div class="trace"><svg class="ic ic-16"><use href="ikony.svg#i-check"/></svg>Prošel jsem kalendář, 200 zakázek a 180 poptávek</div>
+            <p>V kalendáři nemáš na dnešek nic. Pozornost ale potřebují tři věci:</p>
+            <h3>Co hoří</h3>
+            <ul>
+              <li><b>Hana Vlčková</b>, horká poptávka (93), čeká 104 dní. Chce odhad ceny bytu 2+kk v Bohunicích.</li>
+              <li><b>Byt 2+1, Veveří</b>: náborová schůzka je 74 dní po termínu a chybí 5 podkladů.</li>
+              <li><b>Šlapanice</b>: zakázka stojí 103 dní, poslední krok byl 9. 9.</li>
+            </ul>
+            <h3>Co navrhuji</h3>
+            <p>Začni Hanou Vlčkovou, je nejteplejší a přišla na doporučení. Připravil jsem text odpovědi, najdeš ho vpravo v návrzích.</p>
+            <div class="src"><a href="poptavky.html">Poptávky · horké</a><a href="zakazky.html">Zakázky · dnes</a><a href="index.html">Kalendář</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-s="nacitani" class="thread" aria-busy="true">
+        <div class="msg-u">Co mám dnes na práci?</div>
+        <div class="msg-a"><img data-pose="ikona" alt=""><div class="msg-a__c"><div class="trace">Procházím kalendář a zakázky…</div><div class="sk" style="height:16px;width:80%;margin-bottom:8px"></div><div class="sk" style="height:16px;width:60%;margin-bottom:8px"></div><div class="sk" style="height:16px;width:70%"></div></div></div>
+      </div>
+
+      <div data-s="chyba" class="thread">
+        <div class="msg-u">Co mám dnes na práci?</div>
+        <div class="msg-a"><img data-pose="ikona" alt=""><div class="msg-a__c"><div class="err" style="padding:0"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Odpověď se nepodařilo dokončit.</b></p><p class="mute">Kredity se za nedokončenou odpověď neúčtují. Zkus to prosím znovu.</p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div></div>
+      </div>
+    </div>
+
+    <form class="composer" action="ai.html" data-composer>
+      <div class="composer__box">
+        <button type="button" class="iconbtn" aria-label="Přiložit soubor" data-todo><svg class="ic"><use href="ikony.svg#i-attachment"/></svg></button>
+        <label class="sr" for="aq">Zpráva</label>
+        <textarea id="aq" name="q" rows="1" placeholder="Zeptej se na cokoli z tvých dat…"></textarea>
+        <button type="button" class="iconbtn" aria-label="Diktovat" data-todo><svg class="ic"><use href="ikony.svg#i-microphone"/></svg></button>
+        <button class="send" aria-label="Odeslat" disabled><svg class="ic"><use href="ikony.svg#i-send"/></svg></button>
+      </div>
+      <div class="hint">Enter odešle · Shift+Enter nový řádek · @ označí záznam · akce až po potvrzení</div>
+    </form>
+  </section>
+
+  <aside class="queue" aria-labelledby="q-t">
+    <div class="queue__h"><img data-pose="nese" alt=""><div><div class="small mute">Ranní průchod v 6:00</div><h2 class="h3" id="q-t">Návrhy ke schválení · <span data-prop-count>3</span></h2></div></div>
+    <div class="queue__b">
+      <div data-s="data prazdno">
+        <article class="proposal">
+          <div class="proposal__k">Follow-up na poptávku</div>
+          <div class="proposal__t">Odpověď pro Hanu Vlčkovou</div>
+          <div class="proposal__why">„Dobrý den, paní Vlčková, děkuji za důvěru a doporučení paní Novotné. Rád vám připravím odhad ceny bytu 2+kk v Bohunicích…“</div>
+          <div class="proposal__why small" style="margin-top:6px">Proč: horká poptávka, 104 dní bez reakce. Odeslání je na tobě.</div>
+          <div class="proposal__acts"><button class="btn btn--p btn--sm" data-prop="prijmout">Použít text</button><button class="btn btn--s btn--sm" data-prop="upravit">Upravit</button><button class="btn btn--g btn--sm" data-prop="zamitnout">Zamítnout</button></div>
+          <div class="proposal__res"></div>
+        </article>
+        <article class="proposal">
+          <div class="proposal__k">Další krok v zakázce</div>
+          <div class="proposal__t">Telefonát s majitelem, Šlapanice</div>
+          <div class="proposal__why">Proč: 103 dní bez pohybu, poslední krok 9. 9. 2026.</div>
+          <div class="proposal__acts"><button class="btn btn--p btn--sm" data-prop="prijmout">Založit úkol</button><button class="btn btn--g btn--sm" data-prop="zamitnout">Zamítnout</button></div>
+          <div class="proposal__res"></div>
+        </article>
+        <article class="proposal">
+          <div class="proposal__k">Žádost o souhlas GDPR</div>
+          <div class="proposal__t">Eva Horáková: souhlas vyprší 31. 12.</div>
+          <div class="proposal__why">Proč: bez obnoveného souhlasu nepůjde kontakt dál oslovovat. Odeslání je na tobě.</div>
+          <div class="proposal__acts"><button class="btn btn--p btn--sm" data-prop="prijmout">Připravit žádost</button><button class="btn btn--g btn--sm" data-prop="zamitnout">Zamítnout</button></div>
+          <div class="proposal__res"></div>
+        </article>
+        <div class="mascot-empty" data-props-empty hidden><img data-pose="hotovo" alt=""><div class="h3">Vše vyřízeno</div><p>Další návrhy přinesu zítra ráno. Radši pět dobrých než dvacet.</p></div>
+      </div>
+      <div data-s="nacitani"><div class="sk" style="height:120px;margin-bottom:8px"></div><div class="sk" style="height:96px"></div></div>
+      <div data-s="chyba"><div class="err" style="padding:0"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Návrhy se nenačetly.</b></p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+    </div>
+    <div class="rules"><svg class="ic ic-16"><use href="ikony.svg#i-shield"/></svg><span>Agent nikdy nic neprovede ani neodešle sám. Každý přijatý návrh jde vrátit a zůstává v historii běhů.</span></div>
+  </aside>
+</main>
+<script src="app.js"></script>
+<script>
+  const qq = new URLSearchParams(location.search).get('q');
+  if (qq) document.querySelectorAll('[data-q], .msg-u').forEach(e => e.textContent = qq);
+</script>
+</body>
+</html>

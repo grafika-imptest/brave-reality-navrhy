@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakázky · BRAVE Reality agent (návrh UI)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.filters{display:flex;gap:12px;align-items:center;margin:16px 0 24px;flex-wrap:wrap}
+.filters .search{max-width:none;flex:1;min-width:240px}
+select.sel{height:40px;padding:0 36px 0 12px;border:1px solid var(--line);border-radius:var(--r8);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235E6380' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:var(--r12);overflow:hidden;display:flex;flex-direction:column}
+.job[hidden]{display:none}
+.job__ph{position:relative;aspect-ratio:3/2;background:var(--line-2)}
+.job__ph img{width:100%;height:100%;object-fit:cover}
+.job__ph .tag{position:absolute;top:12px;left:12px;background:var(--surface)}
+.job__ph .cnt{position:absolute;top:12px;right:12px;height:24px;padding:0 8px;border-radius:var(--r4);background:rgba(44,49,78,.72);color:#fff;font-size:12px;line-height:24px;font-weight:500;display:flex;gap:4px;align-items:center}
+.job__noph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-weight:500}
+.job__b{padding:16px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.job__t{font-weight:700;font-size:16px;line-height:24px}
+.job__price{font-size:20px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.job__meta{font-size:12px;line-height:16px;color:var(--mute)}
+.phase{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.phase i{height:4px;border-radius:var(--rp);background:var(--line-2)}
+.phase i.on{background:var(--a)}
+.next{background:var(--bg);border-radius:var(--r8);padding:12px}
+.next small{display:block;font-size:12px;line-height:16px}
+.next b{font-weight:500}
+.job__foot{display:flex;gap:12px;font-size:12px;line-height:16px;color:var(--mute);flex-wrap:wrap}
+.job__acts{display:flex;gap:8px;padding:0 20px 16px}
+.job__acts .btn--p{flex:1}
+.agentbar{margin-bottom:24px}
+</style>
+</head>
+<body data-page="zakazky">
+<main class="main" id="obsah">
+  <div class="pagehead">
+    <div class="pagehead__t">
+      <h1 class="h1">Zakázky kanceláře</h1>
+      <p class="sub">200 aktivních · 5 čeká dnes</p>
+    </div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Pohled"><button aria-pressed="true">Karty</button><button aria-pressed="false" data-view="tabulka">Tabulka</button><button aria-pressed="false" data-view="kanban">Kanban</button><button aria-pressed="false" data-view="mapa">Mapa</button></div>
+      <button class="btn btn--s" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-plus"/></svg>Přidat zakázku</button>
+    </div>
+  </div>
+
+  <section class="agent agentbar" aria-label="Pracovní režim" data-s="data">
+    <div class="agent__img"><img data-pose="strez" alt=""></div>
+    <div class="agent__body">
+      <div class="agent__who"><b data-agent-name></b> · pracovní režim</div>
+      <div class="agent__t">Na dnešek má krok 5 zakázek. Provedu tě jimi jednu po druhé.</div>
+      <div class="agent__why">U každé ukážu, co chybí a co je další krok. Nic neodešlu ani nezměním bez tebe.</div>
+      <div class="agent__acts"><button class="btn btn--p btn--sm" data-todo>Pracovat · 5 kroků <svg class="ic ic-16"><use href="ikony.svg#i-arrow-right"/></svg></button></div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Fronta" data-for="#karty">
+    <button role="tab" aria-selected="true" data-filter="dnes">Dnes <span class="c">5</span></button>
+    <button role="tab" aria-selected="false" data-filter="tyden">Tento týden <span class="c">0</span></button>
+    <button role="tab" aria-selected="false" data-filter="ceka">Čeká se <span class="c">0</span></button>
+    <button role="tab" aria-selected="false" data-filter="bezkroku">Bez kroku <span class="c">195</span></button>
+  </div>
+
+  <div class="filters">
+    <label class="search"><svg class="ic"><use href="ikony.svg#i-search"/></svg><span class="sr">Hledat v zakázkách</span><input type="search" placeholder="Napiš, co hledáš, třeba „pronájmy v Brně“" data-search-for="#karty"></label>
+    <button class="btn btn--s" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-target"/></svg>Hledat chytře</button>
+    <button class="btn btn--s" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-filter"/></svg>Filtr</button>
+    <label class="sr" for="scope">Čí zakázky</label>
+    <select class="sel" id="scope"><option>Moje zakázky</option><option selected>Celá kancelář</option><option>Aleš Nachtnebl</option><option>Bc. Iva Kopecká, MBA</option><option>Katarína Lovasová, RSc.</option><option>Kristýna Vališová</option><option>Lenka Sýkorová</option><option>Lukáš Straka</option><option>Martin Horák</option><option>Petr Husnaj</option><option>Petra Dvořáková</option></select>
+  </div>
+
+  <div class="cards" id="karty" data-s="data">
+    <article class="job" data-f="dnes">
+      <div class="job__ph"><img src="img/foto/veveri.jpg" alt="Obývací pokoj bytu 2+1 na Veveří"><span class="tag tag--a">Prohlídky</span><span class="cnt"><svg class="ic ic-16"><use href="ikony.svg#i-camera"/></svg>1</span></div>
+      <div class="job__b">
+        <div><div class="job__t">Byt 2+1 po rekonstrukci, Veveří</div><div class="job__price">6 890 000 Kč</div><div class="job__meta">Petr Husnaj · bez klienta · prodej</div></div>
+        <div><div class="phase" aria-label="Fáze 2 ze 6"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="job__meta" style="margin-top:6px">Fáze 2 / 6 · Podklady</div></div>
+        <div class="next"><small class="late">74 dní po termínu</small><b>Domluvit náborovou schůzku</b></div>
+        <div class="job__foot"><span>Chybí podklady: 5</span><span class="late">32 dní bez pohybu</span></div>
+      </div>
+      <div class="job__acts"><button class="btn btn--p btn--sm" data-todo>Pracovat</button><button class="btn btn--s btn--sm" data-todo>Detail</button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </article>
+
+    <article class="job" data-f="dnes">
+      <div class="job__ph"><img src="img/foto/pezinok.jpg" alt="Moderní vila s okrasnou zahradou v Pezinku"><span class="tag tag--ok">Publikováno</span><span class="cnt"><svg class="ic ic-16"><use href="ikony.svg#i-camera"/></svg>8</span></div>
+      <div class="job__b">
+        <div><div class="job__t">Na predaj vila s okrasnou záhradou a bazénom v Pezinku</div><div class="job__price">2 200 000 €</div><div class="job__meta">Katarína Lovasová, RSc. · bez klienta · prodej</div></div>
+        <div><div class="phase" aria-label="Fáze 2 ze 6"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="job__meta" style="margin-top:6px">Fáze 2 / 6 · Podklady</div></div>
+        <div class="next"><small class="late">68 dní po termínu</small><b>Domluvit náborovou schůzku</b></div>
+        <div class="job__foot"><span>Chybí podklady: 4</span><span class="late">69 dní bez pohybu</span></div>
+      </div>
+      <div class="job__acts"><button class="btn btn--p btn--sm" data-todo>Pracovat</button><button class="btn btn--s btn--sm" data-todo>Detail</button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </article>
+
+    <article class="job" data-f="dnes">
+      <div class="job__ph"><img src="img/foto/ivanovce.jpg" alt="Rodinný dům s velkou zahradou v Ivanovcích"><span class="tag tag--ok">Publikováno</span><span class="cnt"><svg class="ic ic-16"><use href="ikony.svg#i-camera"/></svg>8</span></div>
+      <div class="job__b">
+        <div><div class="job__t">Na predaj impozantný rodinný dom v Ivanovciach</div><div class="job__price">487 500 €</div><div class="job__meta">Katarína Lovasová, RSc. · bez klienta · prodej</div></div>
+        <div><div class="phase" aria-label="Fáze 2 ze 6"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="job__meta" style="margin-top:6px">Fáze 2 / 6 · Podklady</div></div>
+        <div class="next"><small class="late">68 dní po termínu</small><b>Domluvit náborovou schůzku</b></div>
+        <div class="job__foot"><span>Chybí podklady: 4</span><span class="late">69 dní bez pohybu</span></div>
+      </div>
+      <div class="job__acts"><button class="btn btn--p btn--sm" data-todo>Pracovat</button><button class="btn btn--s btn--sm" data-todo>Detail</button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </article>
+
+    <article class="job" data-f="dnes">
+      <div class="job__ph"><img src="img/foto/dubnica.jpg" alt="Letecký pohled na průmyslový pozemek v Dubnici nad Váhom"><span class="tag tag--ok">Publikováno</span><span class="cnt"><svg class="ic ic-16"><use href="ikony.svg#i-camera"/></svg>7</span></div>
+      <div class="job__b">
+        <div><div class="job__t">Na predaj priemyselný pozemok, Dubnica nad Váhom, areál ZŤS</div><div class="job__price">392 124 €</div><div class="job__meta">Katarína Lovasová, RSc. · bez klienta · prodej</div></div>
+        <div><div class="phase" aria-label="Fáze 2 ze 6"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="job__meta" style="margin-top:6px">Fáze 2 / 6 · Podklady</div></div>
+        <div class="next"><small class="late">68 dní po termínu</small><b>Domluvit náborovou schůzku</b></div>
+        <div class="job__foot"><span>Chybí podklady: 4</span><span class="late">69 dní bez pohybu</span></div>
+      </div>
+      <div class="job__acts"><button class="btn btn--p btn--sm" data-todo>Pracovat</button><button class="btn btn--s btn--sm" data-todo>Detail</button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </article>
+
+    <article class="job" data-f="dnes bezkroku">
+      <div class="job__ph"><div class="job__noph"><svg class="ic"><use href="ikony.svg#i-image"/></svg>Zatím bez fotek<button class="btn btn--s btn--sm" data-todo>Nahrát fotky</button></div><span class="tag tag--a">Nová</span></div>
+      <div class="job__b">
+        <div><div class="job__t">Prodej rodinného domu, Šlapanice</div><div class="job__price mute">Cena zatím není</div><div class="job__meta">Testovací uživatel · bez klienta · prodej</div></div>
+        <div><div class="phase" aria-label="Fáze 1 ze 6"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><div class="job__meta" style="margin-top:6px">Fáze 1 / 6 · Nábor</div></div>
+        <div class="next"><small class="late">30 dní po termínu</small><b>Domluvit náborovou schůzku</b></div>
+        <div class="job__foot"><span>Chybí podklady: 7</span><span class="late">103 dní bez pohybu</span></div>
+      </div>
+      <div class="job__acts"><button class="btn btn--p btn--sm" data-todo>Pracovat</button><button class="btn btn--s btn--sm" data-todo>Detail</button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </article>
+  </div>
+  <div id="karty-empty" class="card" hidden><div class="mascot-empty"><img data-pose="hotovo" alt=""><div class="h3">Tady je čisto</div><p>V téhle frontě teď žádná zakázka není. Mrkni do fronty Dnes nebo Bez kroku.</p></div></div>
+
+  <div class="cards" data-s="nacitani" aria-busy="true"><div class="sk" style="height:420px"></div><div class="sk" style="height:420px"></div><div class="sk" style="height:420px"></div></div>
+  <div class="card" data-s="prazdno"><div class="mascot-empty"><img data-pose="ceka" alt=""><div class="h3">Zatím žádná zakázka</div><p>Přidej první zakázku, nebo ti převedeme data z dosavadního systému.</p><button class="btn btn--p btn--sm" data-todo>Přidat zakázku</button></div></div>
+  <div class="card" data-s="chyba"><div class="err"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Zakázky se nepodařilo načíst.</b></p><p class="mute">Zkus to za chvíli znovu. Pokud to přetrvá, napiš nám přes Nápovědu.</p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

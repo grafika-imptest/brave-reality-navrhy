@@ -1,0 +1,160 @@
+/* ===== BRAVE Reality, verze 2: paralaxový příběh =====
+   Tokeny a brandové sekce jsou v brand.css (převzato z verze 1, beze změny hodnot z llms.txt).
+   Tady je jen fixní scéna, scroll časová osa a světlá typografie nad fotkami. */
+
+:root { --story-units: 9; }
+
+/* Scroll dráha: 1 jednotka = 100vh posunu. Výšku nastaví app.js podle počtu scén. */
+#track { position: relative; height: calc(var(--story-units) * 100vh + 100vh); }
+
+/* Fixní scéna */
+.stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--brand-300); }
+.stage[hidden] { display: none; }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.scene.is-on { visibility: visible; }
+
+/* Sdílený 16:9 kontejner s přesahem 12 %, aby paralaxa neodkryla okraje */
+.frame {
+  position: absolute; left: 50%; top: 50%;
+  width: max(112vw, calc(112vh * 16 / 9)); aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+}
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+
+/* Okna se skutečnými screenshoty (nebo označenými zástupnými) */
+.win {
+  position: absolute; margin: 0; border-radius: var(--brave-radius-xl); overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--brand-300) 16%, transparent);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--brand-300) 24%, transparent);
+  background: var(--brave-white);
+}
+.win img { width: 100%; height: auto; display: block; }
+.win figcaption {
+  position: absolute; left: 12px; bottom: 12px; padding: 2px 12px; border-radius: var(--brave-radius-round);
+  background: var(--brand-300); color: var(--brand-on-300); font-size: 12px; line-height: 20px; font-weight: 700;
+}
+.win--ph {
+  display: grid; place-items: center; text-align: center; padding: 24px;
+  background: color-mix(in srgb, var(--brave-white) 80%, transparent);
+  border: 2px dashed var(--brand-200); box-shadow: none; color: var(--brand-300);
+  font-size: 14px; line-height: 20px;
+}
+.win--ph strong { display: block; font-size: 16px; line-height: 24px; margin-bottom: 4px; }
+.win--phone { border-radius: 32px; }
+
+/* Text kapitol */
+.copy { position: absolute; z-index: 5; color: var(--brand-300); max-width: 560px; }
+.copy h1, .copy h2 { color: var(--brand-300); font-weight: 700; letter-spacing: 0; }
+.copy h1 { font-size: clamp(40px, min(4.4vw, 7.6vh), 88px); line-height: 1.08; }
+.copy h2 { font-size: clamp(32px, min(3.4vw, 6.2vh), 64px); line-height: 1.12; }
+.copy .hl { color: var(--brand-200); }
+.copy p { margin-top: 24px; font-size: clamp(16px, min(1.3vw, 2.4vh), 20px); line-height: 1.6; color: var(--brand-300); }
+.copy .word { display: block; margin-bottom: 24px; }
+.copy .word img { width: 200px; height: auto; }
+.copy .btn-row { margin-top: 32px; }
+.copy .microcopy { color: var(--brand-300); }
+.copy .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.copy--dark, .copy--dark h1, .copy--dark h2, .copy--dark p, .copy--dark .microcopy { color: var(--brave-white); }
+.copy--dark .hl { color: var(--brave-white); text-decoration: underline; text-decoration-color: var(--brand-100); text-decoration-thickness: 4px; text-underline-offset: 8px; }
+
+/* Kapitoly 2 až 6: matná karta pod textem (plná barva s průhledností, bez gradientu), aby text držel kontrast nad větvemi i stěnou */
+.scene:not(.s1) .copy { padding: 32px; border-radius: var(--brave-radius-xl); background: color-mix(in srgb, var(--brave-gray-50) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.scene:not(.s1) .copy--dark { background: color-mix(in srgb, var(--brave-bg) 72%, transparent); }
+/* Tlačítka na světlé fotce: primární Reality 200, obrysové tmavé */
+.btn--ink { background: var(--brand-200); color: var(--brand-on-200); }
+.btn--ink:hover { background: var(--brand-300); }
+.btn--line { background: transparent; color: var(--brand-300); border-color: var(--brand-300); }
+.btn--line:hover { background: var(--brand-300); color: var(--brand-on-300); }
+.copy--dark .btn--line { color: var(--brave-white); border-color: var(--brave-white); }
+.copy--dark .btn--line:hover { background: var(--brave-white); color: var(--brand-300); }
+
+/* Štítky stavu na světlém pozadí (text + ikona + výplň, ne jen barva) */
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 2px 12px; border-radius: var(--brave-radius-round); font-size: 12px; line-height: 20px; font-weight: 700; border: 2px solid transparent; }
+.tag svg { width: 10px; height: 10px; }
+.tag--ok { background: var(--brand-200); color: var(--brand-on-200); }
+.tag--pilot { border-color: var(--brand-200); color: var(--brand-300); background: color-mix(in srgb, var(--brave-white) 64%, transparent); }
+.tag--soon { border-color: var(--brave-gray-400); color: var(--brand-300); background: color-mix(in srgb, var(--brave-white) 64%, transparent); }
+
+/* Rozmístění na desktopu (viz plán scén v podklady-reality.md) */
+.s1 .copy { left: 6vw; top: 14vh; max-width: min(560px, 40vw); }
+.s1 .win { right: 6vw; top: 22vh; width: 46vw; }
+.s2 .copy { left: 6vw; top: 34vh; max-width: min(520px, 36vw); }
+.s2 .win { right: 7vw; top: 16vh; width: 44vw; }
+.s3 .copy { right: 6vw; top: 16vh; max-width: min(480px, 34vw); }
+.s3 .win { left: 42vw; top: 18vh; height: 60vh; aspect-ratio: 9 / 19; }
+.s4 .copy { left: 6vw; top: 30vh; max-width: min(500px, 36vw); }
+.s4 .win { left: 46vw; top: 12vh; width: 36vw; aspect-ratio: 16 / 10; }
+.s5 .copy { left: 20vw; top: 14vh; max-width: min(440px, 28vw); }
+.s5 .win--a { left: 52vw; top: 16vh; width: 30vw; }
+.s5 .win--b { left: 58vw; top: 48vh; width: 30vw; }
+.s6 .copy { left: 50%; top: 20vh; transform: translateX(-50%); text-align: center; max-width: 760px; }
+.s6 .copy .btn-row { justify-content: center; }
+
+/* Hlavička: na úvodní obrazovce skrytá, při scrollu jen logo vlevo a dvě akce vpravo.
+   Pod příběhem (brandové sekce) se změní na standardní tmavou lištu BRAVE. */
+.s-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 24px 6vw; transition: opacity .3s, background-color .3s;
+}
+.s-header[data-hidden="true"] { opacity: 0; visibility: hidden; pointer-events: none; }
+.s-header .logo img { width: 168px; height: auto; }
+.s-header .logo .on-dark { display: none; }
+.s-header .acts { display: flex; gap: 12px; }
+.s-header .links { display: none; gap: 4px; }
+.s-header .links a { padding: 8px 12px; border-radius: var(--brave-radius-round); color: var(--brave-white); text-decoration: none; font-weight: 500; font-size: 14px; line-height: 20px; }
+.s-header .links a:hover { background: var(--brave-gray-800); }
+body[data-tone="dark"] .s-header .logo .on-light { display: none; }
+body[data-tone="dark"] .s-header .logo .on-dark { display: block; }
+body[data-tone="dark"] .s-header .btn--line { color: var(--brave-white); border-color: var(--brave-white); }
+body[data-mode="after"] .s-header { background: var(--brave-bg); border-bottom: 2px solid var(--brave-gray-800); padding-top: 16px; padding-bottom: 16px; }
+body[data-mode="after"] .s-header .btn--ink { background: var(--brand-100); }
+@media (min-width: 1280px) { body[data-mode="after"] .s-header .links { display: flex; } }
+
+/* Brandové sekce pod příběhem zakryjí fixní scénu */
+.after { position: relative; z-index: 2; background: var(--brave-bg); }
+.after > section:first-child { padding-top: 96px; }
+
+/* Načítání úvodní scény */
+#stage-loader { position: fixed; inset: 0; z-index: 70; background: var(--brand-300); display: grid; place-items: center; transition: opacity .4s; }
+#stage-loader img { width: 200px; height: auto; }
+#stage-loader.is-done { opacity: 0; pointer-events: none; }
+
+/* Mobil: text v tmavé kartě dole, okna se schovají, scéna zůstává */
+@media (max-width: 767px) {
+  .s-header { padding: 16px; }
+  .s-header .logo img { width: 136px; }
+  .s-header .btn--line { display: none; }
+  .s-header .btn { min-height: 40px; padding: 0 16px; }
+  .s-header .long { display: none; }
+  .win { display: none; }
+  /* výřez scény na výšku: dům a náměstí do záběru */
+  .s3 .frame { left: calc(50% + 28vh); }
+  .s4 .frame { left: calc(50% - 30vh); }
+  .s2 .frame { left: calc(50% - 10vh); }
+  .scene .copy, .stage .scene:not(.s1) .copy {
+    left: 16px; right: 16px; top: auto; bottom: 72px; transform: none; max-width: none; text-align: left;
+    padding: 24px; border-radius: var(--brave-radius-xl); background: color-mix(in srgb, var(--brave-bg) 88%, transparent);
+  }
+  .copy, .copy h1, .copy h2, .copy p, .copy .microcopy { color: var(--brave-white); }
+  .copy .hl { color: var(--brand-100); }
+  .copy h1 { font-size: 32px; line-height: 40px; }
+  .copy h2 { font-size: 28px; line-height: 36px; }
+  .copy p { margin-top: 12px; font-size: 16px; line-height: 24px; }
+  .copy .word { display: none; }
+  .copy .btn-row { margin-top: 16px; }
+  .copy .btn--line { color: var(--brave-white); border-color: var(--brave-white); }
+  .s6 .copy .btn-row { justify-content: flex-start; }
+  .tag--pilot, .tag--soon { color: var(--brave-white); background: transparent; }
+  .tag--soon { border-color: var(--brave-gray-400); }
+  .tag--pilot { border-color: var(--brand-100); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-header, #stage-loader { transition: none; }
+}
+
+/* Akce v hlavičce: jeden souvislý popisek a čitelný obrysový knoflík i nad tmavší stěnou */
+.s-header .btn { gap: 0; }
+.s-header .long::before { content: "\00a0"; }
+body[data-tone="light"] .s-header .btn--line { background: color-mix(in srgb, var(--brave-gray-50) 88%, transparent); }

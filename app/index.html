@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Přehled dne · BRAVE Reality agent (návrh UI)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.guide{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r8);margin-bottom:24px;max-width:640px}
+.guide span{flex:1}
+.props__head{display:flex;gap:16px;align-items:flex-end}
+.props__head img{width:96px;height:auto;margin:-24px 0 -16px}
+.agenda{display:grid;grid-template-columns:repeat(12,1fr);border-top:1px solid var(--line-2);margin:0 20px;position:relative;height:88px}
+.agenda span{font-size:12px;color:var(--mute-2);border-left:1px solid var(--line-2);padding:6px 0 0 6px}
+.agenda .now{position:absolute;top:0;bottom:0;width:2px;background:var(--a)}
+.agenda .now::before{content:"11:48";position:absolute;top:-22px;left:-18px;font-size:12px;font-weight:700;color:var(--a-fill)}
+.dayempty{display:flex;align-items:center;gap:20px;padding:20px}
+.dayempty img{width:112px;height:auto}
+.dayempty p{color:var(--mute);margin:4px 0 12px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--line-2)}
+.row:first-child{border-top:0}
+.row:hover{background:var(--bg)}
+.row__m{flex:1;min-width:0}
+.row__m b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row__m small{display:block;font-size:12px;line-height:16px;color:var(--mute)}
+.pipe{display:grid;grid-template-columns:160px 1fr 48px 88px;gap:12px;align-items:center;padding:6px 0}
+.pipe a:hover{color:var(--a-fill)}
+.bar{height:8px;border-radius:var(--rp);background:var(--line-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);border-radius:var(--rp)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2)}
+.kpis div{background:var(--surface);padding:16px 20px}
+.kpis b{display:block;font-size:32px;line-height:40px;font-weight:700}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;line-height:16px;color:var(--mute);font-weight:500;text-align:right;padding:10px 20px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:10px 20px;border-bottom:1px solid var(--line-2);text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td .who{display:flex;align-items:center;gap:12px;font-weight:500}
+.tbl{overflow-x:auto}
+@media (max-width:1279px){.grid{grid-template-columns:1fr}}
+@media (max-width:599px){.props__head img{display:block;width:56px;margin:0}.pipe{grid-template-columns:1fr 48px;}.pipe .bar,.pipe .mute{display:none}.kpis{grid-template-columns:1fr}.dayempty{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body data-page="prehled">
+<main class="main" id="obsah">
+
+  <div class="pagehead">
+    <div class="pagehead__t">
+      <div class="small mute">Pondělí 21. prosince</div>
+      <h1 class="h1">Dobrý den, Lukáši</h1>
+      <p class="sub" data-s="data nacitani chyba">Po termínu <b class="late">0</b> · dnes v programu <b>0</b> · nové poptávky <b>14</b></p>
+      <p class="sub" data-s="prazdno">Zatím tu nic není. Začni zapsáním první poptávky nebo zakázky.</p>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn--s" data-todo>Naplánovat</button>
+      <a class="btn btn--p" href="zakazky.html">Začít pracovat</a>
+    </div>
+  </div>
+
+  <div class="guide" data-guide>
+    <span><b>Průvodce systémem</b> <span class="mute">· rozdělaná lekce Příležitosti, krok 2 ze 3</span></span>
+    <button class="btn btn--g btn--sm" data-todo>Pokračovat</button>
+    <button class="iconbtn" aria-label="Skrýt průvodce" onclick="this.closest('[data-guide]').hidden=true"><svg class="ic ic-16"><use href="ikony.svg#i-close"/></svg></button>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+
+      <!-- Návrhy agenta -->
+      <section class="card" aria-labelledby="props-t">
+        <div class="card__h props__head">
+          <img data-pose="nese" alt="">
+          <div style="flex:1">
+            <div class="small mute"><span data-agent-name></span> prošel zakázky a poptávky v 6:00</div>
+            <h2 class="h3" id="props-t">Přinesl jsem <span data-prop-count>3</span> návrhy ke schválení</h2>
+          </div>
+          <a class="link" href="ai.html">Všechny návrhy</a>
+        </div>
+        <div class="card__b">
+          <div data-s="data">
+            <article class="proposal">
+              <div class="proposal__k"><span class="tag tag--plain">Další krok v zakázce</span>Prodej rodinného domu, Šlapanice</div>
+              <div class="proposal__t">Naplánovat telefonát s majitelem kvůli aktualizaci ceny</div>
+              <div class="proposal__why">Proč: zakázka je 103 dní bez pohybu a poslední krok byl 9. 9. 2026.</div>
+              <div class="srcs"><a href="zakazky.html">Zakázky · bez pohybu</a></div>
+              <div class="proposal__acts"><button class="btn btn--p btn--sm" data-prop="prijmout">Přijmout</button><button class="btn btn--s btn--sm" data-prop="upravit">Upravit</button><button class="btn btn--g btn--sm" data-prop="zamitnout">Zamítnout</button></div>
+              <div class="proposal__res"></div>
+            </article>
+            <article class="proposal">
+              <div class="proposal__k"><span class="tag tag--plain">Follow-up na poptávku</span>Hana Vlčková · horká 93</div>
+              <div class="proposal__t">Odpověď pro Hanu Vlčkovou s nabídkou odhadu ceny</div>
+              <blockquote class="draft">„Dobrý den, paní Vlčková, děkuji za důvěru a doporučení paní Novotné. Rád vám připravím odhad ceny bytu 2+kk v Bohunicích, stačí mi…“</blockquote>
+              <div class="proposal__why">Proč: doporučená klientka čeká 104 dní bez reakce. Odeslání je vždy na tobě.</div>
+              <div class="srcs"><a href="poptavky.html">Poptávky · horké</a><a href="poptavky.html">Hana Vlčková</a></div>
+              <div class="proposal__acts"><button class="btn btn--p btn--sm" data-prop="prijmout">Použít text</button><button class="btn btn--s btn--sm" data-prop="upravit">Upravit</button><button class="btn btn--g btn--sm" data-prop="zamitnout">Zamítnout</button></div>
+              <div class="proposal__res"></div>
+            </article>
+            <article class="proposal">
+              <div class="proposal__k"><span class="tag tag--plain">Upozornění na termíny</span>Byt 2+1 po rekonstrukci, Veveří</div>
+              <div class="proposal__t">Chybí 5 podkladů a náborová schůzka je 74 dní po termínu</div>
+              <div class="proposal__why">Proč: bez podkladů nejde zakázka do inzerce. Nic se nikam neposílá.</div>
+              <div class="srcs"><a href="zakazky.html">Zakázky · dnes</a><a href="#" data-todo>Kalendář</a></div>
+              <div class="proposal__acts"><button class="btn btn--p btn--sm" data-prop="prijmout">Založit úkol</button><button class="btn btn--g btn--sm" data-prop="zamitnout">Zamítnout</button></div>
+              <div class="proposal__res"></div>
+            </article>
+            <div class="mascot-empty" data-props-empty hidden><img data-pose="hotovo" alt=""><div class="h3">Všechno vyřízeno</div><p>Další návrhy přinesu po zítřejším ranním průchodu.</p></div>
+          </div>
+          <div data-s="nacitani" aria-busy="true"><div class="sk" style="height:96px;margin-bottom:8px"></div><div class="sk" style="height:96px;margin-bottom:8px"></div><div class="sk" style="height:96px"></div></div>
+          <div data-s="prazdno"><div class="mascot-empty"><img data-pose="ceka" alt=""><div class="h3">Zatím nemám co navrhnout</div><p>Jakmile budeš mít první zakázky a poptávky, každé ráno je projdu a přinesu nejvýš pět návrhů.</p><a class="btn btn--s btn--sm" href="#" data-todo>Nastavit agenta</a></div></div>
+          <div data-s="chyba"><div class="err"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Návrhy se nepodařilo načíst.</b></p><p class="mute">Ranní průchod agenta proběhl, ale spojení se serverem vypadlo. Data jsou v pořádku.</p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+        </div>
+      </section>
+
+      <!-- Dnes -->
+      <section class="card" aria-labelledby="dnes-t">
+        <div class="card__h"><h2 class="h3" id="dnes-t">Dnes na ose</h2><span class="small mute">Prohlídky 0 · Schůzky 0 · Úkoly 0</span><a class="link" href="#" data-todo>Celý kalendář</a></div>
+        <div data-s="data prazdno">
+          <div class="dayempty">
+            <img data-pose="hotovo" alt="">
+            <div><div class="h3">Na dnešek nemáš nic naplánovaného</div><p>Hlídám za tebe 19 zakázek bez pohybu. Projdeme je jednu po druhé?</p>
+              <div class="toolbar"><a class="btn btn--p btn--sm" href="zakazky.html">Začít pracovat</a><button class="btn btn--s btn--sm" data-todo>Naplánovat</button></div></div>
+          </div>
+          <div class="agenda" aria-hidden="true"><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><i class="now" style="left:calc(3.8/12*100%)"></i></div>
+          <div style="height:16px"></div>
+        </div>
+        <div data-s="nacitani" class="card__b"><div class="sk" style="height:120px"></div></div>
+        <div data-s="chyba"><div class="err"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Kalendář se nenačetl.</b></p><p class="mute">Zkus to znovu, tvoje události se neztratily.</p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+      </section>
+
+      <!-- Pipeline -->
+      <section class="card" aria-labelledby="pipe-t">
+        <div class="card__h"><h2 class="h3" id="pipe-t">Stav pipeline</h2><a class="link" href="zakazky.html">Kanban</a></div>
+        <div class="card__b" data-s="data">
+          <p style="margin-bottom:12px"><b class="num" style="font-size:24px;line-height:32px">268</b> <span class="mute">aktivních zakázek · 1 477 mil. Kč v nabídce</span></p>
+          <a class="pipe" href="zakazky.html"><span>Nová</span><span class="bar"><i style="width:100%"></i></span><b class="num">199</b><span class="mute num small">1 089,6 mil.</span></a>
+          <a class="pipe" href="zakazky.html"><span>Nábor</span><span class="bar"><i style="width:2%"></i></span><b class="num">2</b><span class="mute num small">6,9 mil.</span></a>
+          <a class="pipe" href="zakazky.html"><span>Čeká na podklady</span><span class="bar"><i style="width:2%"></i></span><b class="num">3</b><span class="mute num small">0,1 mil.</span></a>
+          <a class="pipe" href="zakazky.html"><span>Připraveno k inzerci</span><span class="bar"><i style="width:0"></i></span><b class="num">0</b><span class="mute num small">–</span></a>
+          <a class="pipe" href="zakazky.html"><span>Publikováno</span><span class="bar"><i style="width:31%"></i></span><b class="num">61</b><span class="mute num small">336,1 mil.</span></a>
+          <a class="pipe" href="zakazky.html"><span>Prohlídky</span><span class="bar"><i style="width:2%"></i></span><b class="num">2</b><span class="mute num small">19,8 mil.</span></a>
+          <a class="pipe" href="zakazky.html"><span>Rezervováno</span><span class="bar"><i style="width:1%"></i></span><b class="num">1</b><span class="mute num small">24,5 mil.</span></a>
+          <a class="pipe" href="zakazky.html"><span>Před uzavřením</span><span class="bar"><i style="width:0"></i></span><b class="num">0</b><span class="mute num small">–</span></a>
+        </div>
+        <div class="card__b" data-s="nacitani"><div class="sk" style="height:200px"></div></div>
+        <div data-s="prazdno"><div class="mascot-empty"><img data-pose="ceka" alt=""><div class="h3">Pipeline je prázdná</div><p>Přidej první zakázku, nebo převeď data z dosavadního systému.</p><a class="btn btn--s btn--sm" href="#" data-todo>Přidat zakázku</a></div></div>
+        <div data-s="chyba"><div class="err"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Stav pipeline se nenačetl.</b></p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+      </section>
+
+      <!-- Makléři -->
+      <section class="card" aria-labelledby="mak-t">
+        <div class="card__h"><h2 class="h3" id="mak-t">Přehled podle makléřů</h2><span class="small mute">tento měsíc</span></div>
+        <div class="tbl" data-s="data">
+          <table>
+            <thead><tr><th>Makléř</th><th>Aktivní</th><th>Po termínu</th><th>Bez pohybu</th><th>Prohlídky</th><th>Obchody</th></tr></thead>
+            <tbody>
+              <tr><td><span class="who"><span class="av">AN</span>Aleš Nachtnebl</span></td><td>24</td><td class="late">72</td><td>24</td><td>0</td><td>0</td></tr>
+              <tr><td><span class="who"><span class="av">KL</span>Katarína Lovasová, RSc.</span></td><td>18</td><td class="late">58</td><td>18</td><td>0</td><td>0</td></tr>
+              <tr><td><span class="who"><span class="av">PH</span>Petr Husnaj</span></td><td>5</td><td class="late">14</td><td>5</td><td>0</td><td>0</td></tr>
+              <tr><td><span class="who"><span class="av">PD</span>Petra Dvořáková</span></td><td>4</td><td class="late">13</td><td>4</td><td>0</td><td>0</td></tr>
+              <tr><td><span class="who"><span class="av">MH</span>Martin Horák</span></td><td>3</td><td class="late">9</td><td>3</td><td>0</td><td>0</td></tr>
+              <tr><td><span class="who"><span class="av">KV</span>Kristýna Vališová</span></td><td>3</td><td>0</td><td>3</td><td>0</td><td>4</td></tr>
+              <tr><td><span class="who"><span class="av">LS</span>Lukáš Straka</span></td><td>2</td><td class="late">2</td><td>2</td><td>0</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card__b" data-s="nacitani"><div class="sk" style="height:160px"></div></div>
+        <div data-s="prazdno"><div class="mascot-empty"><p>Až do kanceláře přidáš makléře, uvidíš tu jejich vytížení.</p><a class="btn btn--s btn--sm" href="#" data-todo>Pozvat do týmu</a></div></div>
+        <div data-s="chyba"><div class="err"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Přehled makléřů se nenačetl.</b></p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="np-t">
+        <div class="card__h"><h2 class="h3" id="np-t">Nové poptávky</h2><span class="tag tag--a tag--plain">4</span></div>
+        <div data-s="data">
+          <a class="row" href="poptavky.html"><span class="av">EH</span><span class="row__m"><b>Eva Horáková</b><small>Prodávající · ručně · 19. 11. 2026</small></span><span class="tag tag--a">Nová</span></a>
+          <a class="row" href="poptavky.html"><span class="av">HV</span><span class="row__m"><b>Hana Vlčková</b><small>Prodávající · doporučení</small></span><span class="tag tag--hot">Horká 93</span></a>
+          <a class="row" href="poptavky.html"><span class="av">MH</span><span class="row__m"><b>Marie Hrubá</b><small>Prodávající · web</small></span><span class="tag tag--hot">Horká 73</span></a>
+          <a class="row" href="poptavky.html"><span class="av">ZP</span><span class="row__m"><b>Zuzana Pospíšilová</b><small>Kupující · web</small></span><span class="tag tag--warm">Vlažná 65</span></a>
+        </div>
+        <div class="card__b" data-s="nacitani"><div class="sk" style="height:180px"></div></div>
+        <div data-s="prazdno"><div class="mascot-empty"><p>Žádná nová poptávka. Poptávky z webu a portálů sem dorazí samy.</p></div></div>
+        <div data-s="chyba"><div class="err"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Poptávky se nenačetly.</b></p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+        <div class="card__b" style="border-top:1px solid var(--line-2)"><a class="link" href="poptavky.html">Všechny poptávky</a></div>
+      </section>
+
+      <section class="card" aria-labelledby="bp-t">
+        <div class="card__h"><h2 class="h3" id="bp-t">Bez pohybu</h2><span class="small mute">nad 14 dní</span></div>
+        <div data-s="data">
+          <div class="row"><span class="row__m"><b>Prodej rodinného domu, Šlapanice</b><small>Poslední krok 9. 9. 2026</small></span><span class="late num">103 dní</span></div>
+          <div class="row"><span class="row__m"><b>Na predaj vila s okrasnou záhradou, Pezinok</b><small>Fáze 2 / 6 · Podklady</small></span><span class="late num">69 dní</span></div>
+          <div class="row"><span class="row__m"><b>Byt 2+1 po rekonstrukci, Veveří</b><small>Fáze 2 / 6 · Podklady</small></span><span class="late num">32 dní</span></div>
+        </div>
+        <div class="card__b" data-s="nacitani"><div class="sk" style="height:140px"></div></div>
+        <div data-s="prazdno"><div class="mascot-empty"><p>Žádná zakázka nestojí. Výborně.</p></div></div>
+        <div data-s="chyba"><div class="err"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Seznam se nenačetl.</b></p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+        <div class="card__b" style="border-top:1px solid var(--line-2)"><a class="link" href="zakazky.html">Zobrazit dalších 16</a></div>
+      </section>
+
+      <section class="card" aria-labelledby="vy-t">
+        <div class="card__h"><h2 class="h3" id="vy-t">Výkon · prosinec</h2><a class="link" href="#" data-todo>Statistika</a></div>
+        <div class="kpis" data-s="data">
+          <div><b class="num">4</b><span class="mute">uzavřené obchody</span></div>
+          <div><b class="num">0</b><span class="mute">prohlídek</span></div>
+          <div><b class="num">7</b><span class="mute">nových zakázek</span></div>
+        </div>
+        <div class="card__b" data-s="data" style="border-top:1px solid var(--line-2)"><span class="mute">Provize čeká: </span><b>–</b> <span class="mute small">· obchodů v rezervaci 0</span></div>
+        <div class="card__b" data-s="nacitani"><div class="sk" style="height:88px"></div></div>
+        <div data-s="prazdno"><div class="mascot-empty"><p>Výkon se začne počítat s prvním obchodem.</p></div></div>
+        <div data-s="chyba"><div class="err"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Statistika se nenačetla.</b></p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

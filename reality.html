@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="cs" data-brand="reality">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRAVE Reality: systém a weby pro realitní kanceláře</title>
+<meta name="description" content="Systém, který za realitní kancelář a makléře zakládá nemovitosti, páruje poptávky a hlídá úkoly. K tomu web kanceláře nebo web makléře. 14 dní zdarma.">
+<link rel="canonical" href="https://www.bravesystem.cz/reality">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.bravesystem.cz/reality">
+<meta property="og:title" content="BRAVE Reality: pomocník pro realitní kancelář a makléře">
+<meta property="og:description" content="Systém pro kancelář a makléře, web kanceláře a web makléře v jednom produktu. Vyzkoušejte 14 dní zdarma, bez platební karty.">
+<meta property="og:image" content="https://www.bravesystem.cz/[OG-OBRAZEK-1200x630].jpg">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.bravesystem.cz/reality#software",
+      "name": "BRAVE Reality",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "CRM pro realitní kanceláře",
+      "operatingSystem": "Webový prohlížeč",
+      "inLanguage": "cs",
+      "url": "https://www.bravesystem.cz/reality",
+      "description": "Systém pro realitní kancelář a makléře se správou zakázek, poptávek a úkolů, doplněný o web kanceláře a web makléře.",
+      "brand": { "@type": "Brand", "name": "BRAVE" },
+      "publisher": { "@id": "https://www.bravesystem.cz/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.bravesystem.cz/#organization",
+      "name": "BRAVE System",
+      "url": "https://www.bravesystem.cz/",
+      "email": "obchod@bravesystem.cz",
+      "telephone": "+420733785162"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "BRAVE System", "item": "https://www.bravesystem.cz/" },
+        { "@type": "ListItem", "position": 2, "name": "Reality", "item": "https://www.bravesystem.cz/reality" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* ===== BRAVE tokeny: zkopírováno beze změny z https://grafika.imptest.cz/brave-hub/llms.txt (2026-12-11) ===== */
+:root {
+  --brave-bg: #141414;
+  --brave-primary-100: #A239B7;
+  --brave-primary-200: #87219C;
+  --brave-primary-300: #3B0D45;
+  --brave-white: #FFFFFF;
+  --brave-gray-25: #F9F9F9;
+  --brave-gray-50: #F2F2F4;
+  --brave-gray-100: #E9E9EA;
+  --brave-gray-200: #D3D4D4;
+  --brave-gray-300: #BEBEBF;
+  --brave-gray-400: #A8A9AA;
+  --brave-gray-500: #494949;
+  --brave-gray-600: #3F3F3F;
+  --brave-gray-700: #353535;
+  --brave-gray-800: #292929;
+  --brave-gray-900: #1E1E1E;
+  --brave-gray-950: #1C1C1C;
+  --brave-success-100: #85B929;
+  --brave-success-200: #6B9D12;
+  --brave-error: #E35050;
+  --brave-radius-s: 2px;
+  --brave-radius-m: 4px;
+  --brave-radius-l: 8px;
+  --brave-radius-xl: 12px;
+  --brave-radius-round: 9999px;
+  --brave-grid: 8px;
+  --brave-font: "Space Grotesk", system-ui, -apple-system, sans-serif;
+}
+[data-brand="reality"] { /* BRAVE Reality */
+  --brand-100: #5C6EE2;
+  --brand-200: #404EA7;
+  --brand-300: #2C314E;
+  --brand-on-100: #FFFFFF;
+  --brand-on-200: #FFFFFF;
+  --brand-on-300: #FFFFFF;
+}
+
+/* ===== Základ (všechny rozměry sudé, mřížka 8 px; 4/2 px jen u detailů) ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0; background: var(--brave-bg); color: var(--brave-gray-300);
+  font-family: var(--brave-font); font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, h4 { margin: 0; color: var(--brave-white); font-weight: 700; letter-spacing: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.accent { color: var(--brand-100); } /* jen v nadpisech >= 24 px (kontrast 4,2 : 1 = large only) */
+:focus-visible { outline: 2px solid var(--brave-white); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -64px; z-index: 100; background: var(--brave-white); color: var(--brave-bg); padding: 8px 16px; border-radius: var(--brave-radius-round); font-weight: 700; text-decoration: none; }
+.skip:focus { top: 16px; }
+.sr-only { position: absolute; width: 2px; height: 2px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+section { padding: 64px 0; }
+.section-head { text-align: center; max-width: 880px; margin: 0 auto 40px; }
+.section-head h2 { font-size: 28px; line-height: 36px; }
+.section-head p { margin-top: 16px; font-size: 16px; line-height: 24px; color: var(--brave-gray-300); }
+.eyebrow { display: inline-block; font-size: 14px; line-height: 20px; font-weight: 700; text-transform: uppercase; color: var(--brave-white); margin-bottom: 16px; }
+
+/* Tlačítka: pilulky, výška 48 px */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 48px; padding: 0 24px; border-radius: var(--brave-radius-round);
+  font: 700 14px/20px var(--brave-font); text-decoration: none; cursor: pointer;
+  border: 2px solid transparent; transition: background-color .2s, border-color .2s;
+}
+.btn svg { width: 12px; height: 14px; flex: none; }
+.btn--primary { background: var(--brand-100); color: var(--brand-on-100); }
+.btn--primary:hover, .btn--primary:active { background: var(--brand-200); }
+.btn--ghost { background: transparent; color: var(--brave-white); border-color: var(--brave-gray-600); }
+.btn--ghost:hover { border-color: var(--brave-white); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.microcopy { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--brave-gray-400); }
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--brave-white); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--brand-100); }
+.link-arrow:hover { text-decoration-color: var(--brave-white); }
+.link-arrow svg { width: 12px; height: 14px; }
+
+/* Štítky stavu: rozlišené textem, ikonou i výplní (ne jen barvou) */
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 2px 12px; border-radius: var(--brave-radius-round); font-size: 12px; line-height: 20px; font-weight: 700; white-space: nowrap; border: 2px solid transparent; }
+.status svg { width: 10px; height: 10px; flex: none; }
+.status--ok { background: var(--brand-200); color: var(--brand-on-200); }
+.status--pilot { border-color: var(--brand-100); color: var(--brave-white); }
+.status--soon { background: var(--brave-gray-800); color: var(--brave-gray-300); }
+.status--todo { border: 2px dashed var(--brave-gray-500); color: var(--brave-gray-300); }
+
+/* Zástupné obrázky a hodnoty (označené) */
+.ph {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  background: var(--brave-gray-900); border: 2px dashed var(--brave-gray-600); border-radius: var(--brave-radius-l);
+  color: var(--brave-gray-400); font-size: 14px; line-height: 20px; padding: 16px; aspect-ratio: 16 / 10;
+}
+.ph strong { color: var(--brave-gray-200); }
+.todo { display: inline-block; padding: 0 8px; border: 2px dashed var(--brave-gray-500); border-radius: var(--brave-radius-m); color: var(--brave-gray-200); font-weight: 500; }
+
+/* ===== Hlavička (shodná struktura s bravesystem.cz) ===== */
+.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--brave-bg) 72%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 2px solid color-mix(in srgb, var(--brave-white) 8%, transparent); }
+/* Průhledná lišta: hero zajede pod ni, fotka prosvítá */
+.pageTop { margin-top: -74px; }
+.pageTop .hero-inner { padding-top: 138px; }
+.pageTop.pageTop { min-height: 634px; }
+@media (min-width: 768px) { .pageTop.pageTop { min-height: 694px; } }
+@media (min-width: 1280px) { .pageTop { margin-top: -90px; } .pageTop .hero-inner { padding-top: 154px; } }
+.site-header .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+.logo img { width: 112px; height: auto; }
+.nav { display: none; }
+.nav-list { display: flex; align-items: center; gap: 4px; }
+.nav-list > li { position: relative; }
+.nav-link, .nav-toggle {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: var(--brave-radius-round);
+  font: 500 14px/20px var(--brave-font); color: var(--brave-white); text-decoration: none; background: none; border: 0; cursor: pointer;
+}
+.nav-link:hover, .nav-toggle:hover { background: var(--brave-gray-800); }
+.nav-toggle[aria-current="page"], .nav-link[aria-current="page"] { background: var(--brave-gray-800); box-shadow: inset 0 -2px 0 var(--brand-100); }
+.nav-toggle .chev { width: 10px; height: 10px; transition: transform .2s; }
+.nav-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.nav-secondary { display: flex; gap: 4px; }
+.nav-secondary .nav-link { color: var(--brave-gray-300); }
+.dropdown {
+  position: absolute; top: calc(100% + 8px); left: 0; min-width: 280px; padding: 8px;
+  background: var(--brave-gray-950); border: 2px solid var(--brave-gray-800); border-radius: var(--brave-radius-xl);
+}
+.dropdown[hidden] { display: none; }
+.dropdown a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 12px; border-radius: var(--brave-radius-l); color: var(--brave-white); text-decoration: none; font-size: 14px; line-height: 20px; }
+.dropdown a:hover { background: var(--brave-gray-800); }
+.dropdown a small { display: block; color: var(--brave-gray-400); font-size: 12px; line-height: 16px; }
+.dropdown .new { font-size: 12px; line-height: 16px; color: var(--brave-gray-300); }
+.dropdown--right { left: auto; right: 0; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.header-actions .btn { min-height: 40px; padding: 0 16px; }
+.burger { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--brave-radius-l); background: none; border: 2px solid var(--brave-gray-700); color: var(--brave-white); cursor: pointer; }
+.burger svg { width: 20px; height: 20px; }
+.demo-wrap { display: none; position: relative; }
+
+/* Off-canvas (mobil) */
+.offcanvas { position: fixed; inset: 0; z-index: 60; background: var(--brave-bg); overflow-y: auto; padding: 16px 24px 40px; }
+.offcanvas[hidden] { display: none; }
+.offcanvas .oc-top { display: flex; align-items: center; justify-content: space-between; height: 56px; margin-bottom: 16px; }
+.offcanvas h2 { font-size: 14px; line-height: 20px; color: var(--brave-gray-400); text-transform: uppercase; margin: 24px 0 8px; }
+.offcanvas a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 8px; color: var(--brave-white); text-decoration: none; font-size: 18px; line-height: 24px; font-weight: 500; border-bottom: 2px solid var(--brave-gray-900); }
+.offcanvas .sub a { font-size: 16px; padding-left: 24px; color: var(--brave-gray-300); font-weight: 400; }
+
+/* ===== 1 pageTop ===== */
+.pageTop { position: relative; padding: 0; text-align: center; min-height: 560px; display: flex; align-items: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: var(--brave-bg); overflow: hidden; z-index: 0; }
+.hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%;  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 56%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 56%, transparent 100%); } /* přechod fotky do tmavého pozadí stránky (výjimka z pravidla bez gradientů, na přání) */
+.hero-bg::after { content: "[FOTO – ilustrační, vygenerováno; nahradit vlastní fotkou]"; position: absolute; right: 24px; top: 104px; z-index: 1; font-size: 12px; line-height: 16px; color: var(--brave-gray-300); }
+.hero-bg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--brave-bg); opacity: .64; } /* plný překryv, žádný gradient */
+.hero-inner { position: relative; padding-top: 64px; padding-bottom: 64px; }
+.showcase { padding-top: 64px; }
+.pageTop h1 { font-size: 32px; line-height: 40px; max-width: 880px; margin: 0 auto; }
+.pageTop .lead { margin: 16px auto 0; max-width: 680px; font-size: 18px; line-height: 28px; color: var(--brave-gray-200); }
+.pageTop .btn-row { justify-content: center; margin-top: 32px; }
+.hero-shot { margin: 0 auto; max-width: 1120px; }
+.shot { border-radius: var(--brave-radius-xl); border: 2px solid var(--brave-gray-800); overflow: hidden; background: var(--brave-gray-900); }
+.shot img { width: 100%; }
+.shot-caption { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--brave-gray-400); text-align: center; }
+
+/* ===== Karty (pageProductOverview / Pro koho) ===== */
+.grid { display: grid; gap: 16px; }
+.card { background: var(--brave-gray-950); border: 2px solid var(--brave-gray-800); border-radius: var(--brave-radius-xl); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.card h3 { font-size: 20px; line-height: 28px; }
+.card p { color: var(--brave-gray-300); }
+.card .link-arrow { margin-top: auto; padding-top: 8px; }
+.card .icon { width: 48px; height: 48px; border-radius: var(--brave-radius-l); background: var(--brand-300); display: grid; place-items: center; color: var(--brave-white); }
+.card .icon svg { width: 24px; height: 24px; }
+.card .meta { font-size: 14px; line-height: 20px; color: var(--brave-gray-400); }
+
+/* ===== 3 Co Reality obsahuje (NOVÝ typ sekce: pageProductParts) ===== */
+.parts { display: grid; gap: 16px; }
+.part { border-radius: var(--brave-radius-xl); padding: 24px; display: flex; flex-direction: column; gap: 16px; border: 2px solid var(--brave-gray-800); background: var(--brave-gray-950); }
+.part--main { background: var(--brand-300); border-color: var(--brand-300); color: var(--brand-on-300); }
+.part--main p, .part--main li { color: var(--brand-on-300); }
+.part .tag { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--brave-gray-300); }
+.part--main .tag { color: var(--brand-on-300); }
+.part h3 { font-size: 24px; line-height: 32px; }
+.part ul { display: grid; gap: 8px; }
+.part li { display: flex; gap: 12px; align-items: flex-start; }
+.part li svg { width: 16px; height: 16px; flex: none; margin-top: 4px; }
+.part .was { display: inline-flex; align-self: flex-start; padding: 2px 12px; border-radius: var(--brave-radius-round); border: 2px solid var(--brave-gray-600); font-size: 12px; line-height: 20px; font-weight: 700; color: var(--brave-white); }
+.part .link-arrow { margin-top: auto; }
+.part--main .link-arrow { text-decoration-color: var(--brave-white); }
+.shot { margin: 0; display: grid; gap: 8px; }
+.shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--brave-radius-l); border: 2px solid var(--brave-gray-800); }
+.part--main .shot img { border-color: var(--brand-200); }
+.shot figcaption { font-size: 12px; line-height: 16px; color: var(--brave-gray-400); }
+.part--main .shot figcaption { color: var(--brand-on-300); }
+.parts-note { margin-top: 24px; display: flex; gap: 16px; align-items: flex-start; padding: 16px 24px; border-radius: var(--brave-radius-xl); background: var(--brave-gray-900); }
+.parts-note p { color: var(--brave-gray-200); }
+
+/* ===== 4 pageImplementationSteps ===== */
+.steps { max-width: 880px; margin: 0 auto; display: grid; gap: 8px; counter-reset: step; }
+.step { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; padding: 24px; border-radius: var(--brave-radius-xl); background: var(--brave-gray-950); border: 2px solid var(--brave-gray-800); }
+.step .num { width: 48px; height: 48px; border-radius: var(--brave-radius-round); background: var(--brand-100); color: var(--brand-on-100); display: grid; place-items: center; font-size: 16px; line-height: 24px; font-weight: 700; }
+.step h3 { font-size: 20px; line-height: 28px; }
+.step p { margin-top: 4px; }
+.steps-cta { text-align: center; margin-top: 32px; }
+
+/* ===== 5 pageFeaturesModules + štítky ===== */
+.features { display: grid; gap: 16px; }
+@media (max-width: 767px) {
+  .features, .refs { grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; overscroll-behavior-x: contain; }
+  .features > *, .refs > * { scroll-snap-align: start; }
+}
+.feature { position: relative; }
+.feature .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.feature .badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.feature .plan { font-size: 12px; line-height: 16px; color: var(--brave-gray-400); }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 24px; margin: 0 auto 32px; font-size: 14px; line-height: 20px; color: var(--brave-gray-300); }
+.legend div { display: flex; align-items: center; gap: 8px; }
+
+/* ===== 6 pageIntegrations se stavem ===== */
+.int-groups { display: grid; gap: 16px; }
+.int-group h3 { font-size: 18px; line-height: 24px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+.icon--sm { width: 40px; height: 40px; border-radius: var(--brave-radius-l); background: var(--brand-300); color: var(--brave-white); display: grid; place-items: center; flex: none; }
+.icon--sm svg { width: 20px; height: 20px; }
+.int-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 2px solid var(--brave-gray-800); }
+.int-list li:last-child { border-bottom: 0; }
+.int-list .name { color: var(--brave-white); font-weight: 500; }
+.int-list .name small { display: block; font-weight: 400; font-size: 14px; line-height: 20px; color: var(--brave-gray-400); }
+
+/* ===== 7 Migrace (pageConnections) ===== */
+.migrate { display: grid; gap: 32px; align-items: start; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.chip { padding: 8px 16px; border-radius: var(--brave-radius-round); background: var(--brave-gray-900); border: 2px solid var(--brave-gray-800); color: var(--brave-white); font-weight: 500; font-size: 14px; line-height: 20px; }
+.migrate h2 { font-size: 28px; line-height: 36px; }
+.migrate .intro > p:first-child { margin-top: 0; }
+.migrate .intro p { margin-top: 16px; }
+.numbered { display: grid; gap: 8px; }
+.numbered li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 16px; border-radius: var(--brave-radius-xl); background: var(--brave-gray-950); border: 2px solid var(--brave-gray-800); }
+.numbered .n { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--brand-100); }
+.numbered strong { display: block; color: var(--brave-white); }
+
+/* ===== 8 pageSimplePricing + pageExtensionsPricing ===== */
+.pricing { display: grid; gap: 16px; }
+.price-card { gap: 16px; }
+.price-card .for { font-size: 14px; line-height: 20px; color: var(--brave-gray-400); }
+.price { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--brave-white); }
+.price small { display: block; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--brave-gray-400); }
+.price-card ul { display: grid; gap: 8px; }
+.price-card li { display: flex; gap: 12px; }
+.price-card li svg { width: 16px; height: 16px; flex: none; margin-top: 4px; color: var(--brand-100); }
+.price-card--featured { border-color: var(--brand-100); }
+.price-card .btn { margin-top: auto; }
+.ext { margin-top: 40px; border-radius: var(--brave-radius-xl); border: 2px solid var(--brave-gray-800); overflow: hidden; }
+.ext table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.ext caption { text-align: left; padding: 16px 24px; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--brave-white); background: var(--brave-gray-950); }
+.ext th, .ext td { padding: 16px 24px; text-align: left; border-top: 2px solid var(--brave-gray-800); vertical-align: top; }
+.ext th { color: var(--brave-white); font-weight: 500; }
+.ext thead th { color: var(--brave-gray-400); font-weight: 500; background: var(--brave-gray-950); }
+.ext td small { display: block; color: var(--brave-gray-400); }
+@media (max-width: 767px) {
+  .ext thead { position: absolute; width: 2px; height: 2px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ext tr { display: block; border-top: 2px solid var(--brave-gray-800); padding: 8px 0; }
+  .ext th, .ext td { display: block; border: 0; padding: 8px 16px; }
+  .ext td::before { content: attr(data-label); display: block; font-size: 12px; line-height: 16px; color: var(--brave-gray-400); }
+  .ext caption { padding: 16px; }
+}
+.pricing-foot { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; font-size: 14px; line-height: 20px; color: var(--brave-gray-400); }
+
+/* ===== 9 homepage-reference-extract ===== */
+.refs { display: grid; gap: 16px; }
+.ref { display: flex; flex-direction: column; gap: 12px; text-decoration: none; padding: 16px; border-radius: var(--brave-radius-xl); background: var(--brave-gray-950); border: 2px solid var(--brave-gray-800); }
+.ref:hover { border-color: var(--brave-gray-600); }
+.ref .img { aspect-ratio: 16 / 10; border-radius: var(--brave-radius-l); background: var(--brave-gray-900); overflow: hidden; display: grid; place-items: center; }
+.ref .img img { width: 100%; height: 100%; object-fit: cover; }
+.ref .kind { font-size: 12px; line-height: 16px; font-weight: 700; color: var(--brave-gray-400); text-transform: uppercase; }
+.ref h3 { font-size: 20px; line-height: 28px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ref h3 svg { width: 12px; height: 14px; flex: none; }
+.ref p { font-size: 14px; line-height: 20px; color: var(--brave-gray-400); }
+
+/* ===== 10 FAQ (NOVÝ typ sekce: pageFaq) ===== */
+.faq { max-width: 880px; margin: 0 auto; display: grid; gap: 8px; }
+.faq details { border-radius: var(--brave-radius-xl); background: var(--brave-gray-950); border: 2px solid var(--brave-gray-800); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; min-height: 64px; font-size: 18px; line-height: 24px; font-weight: 700; color: var(--brave-white); border-radius: var(--brave-radius-xl); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 16px; height: 16px; flex: none; transition: transform .2s; }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq .answer { padding: 0 24px 24px; }
+.faq .answer p + p { margin-top: 8px; }
+
+/* ===== 11 homepage-contact-entity-banner + contact-form-block ===== */
+.contact-banner { background: var(--brand-300); border-radius: var(--brave-radius-xl); padding: 32px 24px; display: grid; gap: 24px; }
+.contact-banner h2 { font-size: 28px; line-height: 36px; }
+.contact-banner p { color: var(--brand-on-300); }
+.contact-links { display: grid; gap: 8px; }
+.contact-links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 16px; border-radius: var(--brave-radius-l); background: var(--brave-bg); color: var(--brave-white); text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
+.contact-links a:hover { background: var(--brave-gray-900); }
+.contact-links a span:last-child { font-size: 14px; line-height: 20px; color: var(--brave-gray-300); white-space: nowrap; }
+.form-block { margin-top: 48px; display: grid; gap: 32px; }
+.form-block h2 { font-size: 28px; line-height: 36px; }
+.form-block .intro p { margin-top: 16px; }
+.form-illu { display: block; width: 100%; max-width: 560px; height: auto; margin-top: 32px; }
+form { display: grid; gap: 16px; }
+.field { display: grid; gap: 8px; }
+.field label, .field .label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--brave-white); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 16px; border-radius: var(--brave-radius-l);
+  background: var(--brave-gray-900); border: 2px solid var(--brave-gray-700); color: var(--brave-white);
+  font: 400 16px/24px var(--brave-font);
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--brave-white); outline-offset: 2px; border-color: var(--brand-100); }
+.field [aria-invalid="true"] { border-color: var(--brave-error); }
+.field .err { font-size: 14px; line-height: 20px; color: var(--brave-error); display: flex; gap: 8px; align-items: center; }
+.field .err[hidden] { display: none; }
+.field .hint { font-size: 14px; line-height: 20px; color: var(--brave-gray-400); }
+.form-row { display: grid; gap: 16px; }
+.gdpr { font-size: 14px; line-height: 20px; color: var(--brave-gray-400); }
+.form-status { padding: 16px; border-radius: var(--brave-radius-l); font-size: 14px; line-height: 20px; display: flex; gap: 12px; align-items: flex-start; }
+.form-status[hidden] { display: none; }
+.form-status--ok { background: var(--brave-gray-900); border: 2px solid var(--brave-success-100); color: var(--brave-white); }
+.form-status--err { background: var(--brave-gray-900); border: 2px solid var(--brave-error); color: var(--brave-white); }
+.form-status svg { width: 20px; height: 20px; flex: none; }
+.btn[aria-busy="true"] { opacity: .72; cursor: progress; }
+.hp { position: absolute; left: -9999px; }
+
+/* ===== Patička ===== */
+.site-footer { border-top: 2px solid var(--brave-gray-800); padding: 48px 0 32px; font-size: 14px; line-height: 20px; }
+.footer-cols { display: grid; gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.footer-cols h2 { font-size: 16px; line-height: 24px; margin-bottom: 12px; }
+.footer-cols a { display: block; padding: 4px 0; color: var(--brave-gray-300); text-decoration: none; }
+.footer-cols a:hover { color: var(--brave-white); text-decoration: underline; }
+.footer-bottom { margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--brave-gray-800); display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; color: var(--brave-gray-400); }
+.footer-bottom nav { display: flex; gap: 24px; }
+.footer-bottom a { color: var(--brave-gray-300); }
+
+/* ===== 768 px ===== */
+@media (min-width: 768px) {
+  .container { padding: 0 40px; }
+  section { padding: 80px 0; }
+  .section-head h2, .migrate h2, .form-block h2, .contact-banner h2 { font-size: 36px; line-height: 44px; }
+  .pageTop { min-height: 620px; }
+  .pageTop h1 { font-size: 44px; line-height: 52px; }
+  .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .int-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .refs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pricing { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-banner { padding: 48px; }
+  .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* ===== 1280 px ===== */
+@media (min-width: 1280px) {
+  section { padding: 96px 0; }
+  .site-header .bar { height: 88px; }
+  .nav { display: flex; align-items: center; gap: 16px; flex: 1; justify-content: center; }
+  .demo-wrap { display: block; }
+  .burger { display: none; }
+  .section-head h2, .migrate h2, .form-block h2, .contact-banner h2 { font-size: 40px; line-height: 48px; }
+  .pageTop h1 { font-size: 48px; line-height: 56px; }
+  .parts { grid-template-columns: 1.2fr 1fr 1fr; }
+  .features { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .refs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .migrate { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .contact-banner { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 64px; }
+  .form-block { grid-template-columns: 1fr 1.4fr; gap: 64px; }
+  .footer-cols { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (min-width: 1440px) {
+  .container { max-width: 1360px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ===== Přepínač verzí návrhu (jen pro prezentaci, do produkce nepatří) ===== */
+.ver { position: fixed; left: 16px; bottom: 16px; z-index: 90; display: flex; gap: 4px; padding: 4px; border-radius: var(--brave-radius-round); background: var(--brave-gray-950); border: 2px solid var(--brave-gray-700); }
+.ver a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 16px; border-radius: var(--brave-radius-round); font-size: 14px; line-height: 20px; font-weight: 700; color: var(--brave-gray-300); text-decoration: none; }
+.ver a:hover { color: var(--brave-white); }
+.ver a[aria-current="page"] { background: var(--brand-200); color: var(--brand-on-200); }
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<!-- SVG ikony (jedna sada, stroke 2 px) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 13 16"><path d="M12 14.9999V3H0M12 3L0.75 14.2499" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-pilot" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5 1a4 4 0 010 8z" fill="currentColor"/></symbol>
+  <symbol id="i-soon" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h8v12M8 8h0M8 12h0M8 16h0M16 13h0M16 17h0M2 21h20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="5" cy="19" r="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="19" cy="19" r="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v4M12 11l-6 6M12 11l6 6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9 4v16M15 4v16M6 8h1M11 8h2M11 12h2M17 8h1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-match" viewBox="0 0 24 24"><path d="M7 7a3 3 0 1 0 0 .01M17 17a3 3 0 1 0 0 .01M9.5 9.5l5 5M14 6h4v4M10 18H6v-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2M10 6h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><path d="M12 6c4 0 7-1 7-2s-3-2-7-2-7 1-7 2 3 2 7 2zM5 4v6c0 1 3 2 7 2s7-1 7-2V4M5 10v6c0 1 3 2 7 2s7-1 7-2v-6M5 16v4c0 1 3 2 7 2s7-1 7-2v-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V3h12v18M3 21h18M14 12h1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 20h16M6 16l10-10 3 3-10 10H6zM14 8l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 9v5M10 6v0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 20 20"><path d="M10 2l8 15H2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M10 8v4M10 14v0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ============ HLAVIČKA: globální šablona CMS (navrženo po sjednocení Brokeru) ============ -->
+<header class="site-header">
+  <div class="container bar">
+    <a class="logo" href="https://www.bravesystem.cz/"><img src="assets/brave-system-logo.png" width="143" height="24" alt="BRAVE System – úvodní stránka"></a>
+    <nav class="nav" aria-label="Hlavní menu">
+      <ul class="nav-list">
+        <li>
+          <button class="nav-toggle" aria-expanded="false" aria-controls="dd-reality" aria-current="page">Reality <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="dropdown" id="dd-reality" hidden>
+            <a href="#obsah">BRAVE Reality: přehled</a>
+            <a href="#co-obsahuje"><span>Systém pro kancelář a makléře<small>agent.bravereality.cz</small></span></a>
+            <a href="/proc-brave-reality"><span>Web kanceláře<small>dnešní BRAVE Reality web</small></span></a>
+            <a href="#pro-maklere"><span>Web makléře<small>dřív BRAVE Broker</small></span></a>
+            <a href="/funkce-webu">Funkce webu</a>
+            <a href="/sluzby">Služby</a>
+            <a href="#cenik">Ceník</a>
+            <a href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma <svg width="12" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="/development">Development</a></li>
+        <li><a class="nav-link" href="/shop">Shop</a></li>
+        <li><a class="nav-link" href="/winery">Winery</a></li>
+        <li><a class="nav-link" href="/rentor">Rentor</a></li>
+      </ul>
+      <ul class="nav-secondary">
+        <li><a class="nav-link" href="/blog">Blog</a></li>
+        <li><a class="nav-link" href="/reference">Reference</a></li>
+        <li><a class="nav-link" href="/kontakty">Kontakty</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="demo-wrap">
+        <button class="btn btn--primary" aria-expanded="false" aria-controls="dd-demo">Vyzkoušet demo <svg class="chev" width="10" height="10" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="dropdown dropdown--right" id="dd-demo" hidden>
+          <a href="https://agent.bravereality.cz/zalozit-kancelar"><span>Reality: systém<small>14 dní zdarma</small></span><svg width="12" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="https://demo.bravebroker.cz/"><span>Reality: ukázka webu makléře<small>demo.bravebroker.cz</small></span><svg width="12" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="https://demo.bravedevelopment.cz/">Development <svg width="12" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="https://demo.braveshop.cz/">Shop <svg width="12" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="https://demo.bravewinery.cz/">Winery <svg width="12" height="14" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <button class="burger" aria-expanded="false" aria-controls="offcanvas" aria-label="Otevřít menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="offcanvas" id="offcanvas" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="oc-top">
+    <img src="assets/brave-system-logo.png" width="143" height="24" alt="BRAVE System">
+    <button class="burger" data-close aria-label="Zavřít menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <h2>Naše produkty</h2>
+  <a href="#obsah" aria-current="page">Reality</a>
+  <div class="sub">
+    <a href="#co-obsahuje">Systém pro kancelář a makléře</a>
+    <a href="/proc-brave-reality">Web kanceláře</a>
+    <a href="#pro-maklere">Web makléře (dřív Broker)</a>
+    <a href="#cenik">Ceník</a>
+    <a href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a>
+  </div>
+  <a href="/development">Development</a>
+  <a href="/shop">Shop</a>
+  <a href="/winery">Winery</a>
+  <a href="/rentor">Rentor</a>
+  <h2>BRAVE</h2>
+  <a href="/blog">Blog</a>
+  <a href="/reference">Reference</a>
+  <a href="/kontakty">Kontakty</a>
+  <h2>Vyzkoušet demo</h2>
+  <a href="https://agent.bravereality.cz/zalozit-kancelar">Reality: systém</a>
+  <a href="https://demo.bravebroker.cz/">Reality: ukázka webu makléře</a>
+  <a href="https://demo.bravedevelopment.cz/">Development</a>
+  <a href="https://demo.braveshop.cz/">Shop</a>
+  <a href="https://demo.bravewinery.cz/">Winery</a>
+</div>
+
+<main id="obsah">
+
+<!-- ===== 1 | CMS: pageTop (pás s fotografií jako /web-broker) ===== -->
+<section class="pageTop" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true"><img src="assets/hero-interier.webp" width="1920" height="822" alt="" fetchpriority="high"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow">BRAVE Reality</span>
+    <h1 id="h1">Pomocník, který pracuje za vaši <span class="accent">realitní kancelář</span></h1>
+    <p class="lead">Zakládá nemovitosti, páruje poptávky a hlídá úkoly. Vy jen schvalujete.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost" href="#kontakt">Domluvit konzultaci</a>
+    </div>
+    <p class="microcopy">Bez platební karty. Data z dosavadního systému převedeme za vás.</p>
+  </div>
+</section>
+
+<!-- ===== 1b | CMS: pageProductOverview (jen obrázek s nadpisem) – snímek aplikace ===== -->
+<section class="showcase" aria-labelledby="h-show">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-show">Ráno otevřete <span class="accent">jednu obrazovku</span></h2>
+      <p>Úkoly po termínu, dnešní prohlídky a nové poptávky na jednom místě. K systému dostanete i web kanceláře nebo vlastní web makléře.</p>
+    </div>
+    <figure class="hero-shot">
+      <div class="shot">
+        <img src="assets/prehled-tmave.webp" width="1920" height="1200" loading="lazy"
+             alt="Obrazovka Moje práce v systému BRAVE Reality: úkoly na dnešek s termíny, prohlídka v 19:30 a seznam nových příležitostí od zájemců z portálu, webu a sociální sítě.">
+      </div>
+      <figcaption class="shot-caption">Přehled „Moje práce dnes“. Jména a zakázky na obrázku jsou ukázková data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 2 | CMS: pageProductOverview (karty Pro koho) ===== -->
+<section id="pro-koho" aria-labelledby="h-pro-koho">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-pro-koho">Pro kancelář, makléře <span class="accent">i celou síť</span></h2>
+      <p>Začnete s tím, co potřebujete teď. Když tým poroste, nemusíte nic měnit.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-office"/></svg></div>
+        <h3>Realitní kancelář</h3>
+        <p>Vidíte, v jaké fázi je každá zakázka a kolik vynesla kanceláři i makléři. Makléři méně přepisují a víc času mají na klienty.</p>
+        <p class="meta">Tarif Kancelář + web kanceláře</p>
+        <a class="link-arrow" href="#cenik">Ceník pro kancelář <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card" id="pro-maklere">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-person"/></svg></div>
+        <h3>Samostatný makléř</h3>
+        <p>Ráno vám systém řekne, co dnes udělat. K tomu vlastní web s nabídkami, ze kterého chodí poptávky rovnou k vám. Web makléře dřív nesl název BRAVE Broker.</p>
+        <p class="meta">Tarif Makléř + web makléře</p>
+        <a class="link-arrow" href="https://demo.bravebroker.cz/">Prohlédnout ukázku webu makléře <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card">
+        <div class="icon"><svg aria-hidden="true"><use href="#i-network"/></svg></div>
+        <h3>Sítě a franšízy</h3>
+        <p>Pobočky a franšízy pod jedním účtem, každá s vlastním hospodařením a rozdělením provizí. Nastavení s vámi projdeme osobně.</p>
+        <p class="meta">Individuální nabídka</p>
+        <a class="link-arrow" href="#kontakt">Probrat nastavení pro síť <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3 | NOVÝ TYP SEKCE: pageProductParts (žádný stávající typ neukazuje 3 části produktu) ===== -->
+<section id="co-obsahuje" aria-labelledby="h-parts">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-parts">Co dostanete v <span class="accent">BRAVE Reality</span></h2>
+      <p>Reality je nově jeden produkt ze tří částí. Systém pro práci kanceláře a dva typy webu. Můžete mít jen systém, nebo k němu přidat web.</p>
+    </div>
+    <div class="parts">
+      <article class="part part--main">
+        <span class="tag">Základ</span>
+        <h3>Systém pro kancelář a makléře</h3>
+        <figure class="shot"><img src="assets/system-prehled.webp" width="1280" height="850" loading="lazy" alt="Přehled dne v systému BRAVE Reality: úkoly po termínu, prohlídky a nové příležitosti"><figcaption>Přehled dne v systému. Ukázková data.</figcaption></figure>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Zakázky od náboru po předání na jedné nástěnce</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Poptávky, párování s nabídkami a úkoly</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI pomocník, který připraví texty a ranní přehled</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ekonomika, provize a reporting pro vedení</li>
+        </ul>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly">Všechny moduly systému <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="part">
+        <span class="tag">Doplněk</span>
+        <h3>Web kanceláře</h3>
+        <figure class="shot"><img src="assets/web-kancelare.webp" width="1280" height="800" loading="lazy" alt="Nabídka nemovitostí s filtry na webu realitní kanceláře AC Real"><figcaption>Web kanceláře AC Real, nabídka nemovitostí.</figcaption></figure>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Nabídka nemovitostí s filtry a hlídacím psem</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Makléři, pobočky, kariéra a blog</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Napojení na realitní systémy a hodnocení</li>
+        </ul>
+        <a class="link-arrow" href="/proc-brave-reality">Detail webu kanceláře <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="part">
+        <span class="tag">Doplněk</span>
+        <h3>Web makléře</h3>
+        <span class="was">Dřív BRAVE Broker</span>
+        <figure class="shot"><img src="assets/web-maklere.webp" width="1280" height="800" loading="lazy" alt="Úvodní stránka ukázkového webu makléře z demo.bravebroker.cz"><figcaption>Ukázkový web makléře, demo.bravebroker.cz.</figcaption></figure>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Osobní web s nabídkami, referencemi a blogem</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Šablona, kterou naplníte a spustíte sami</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hosting, správa a aktualizace v ceně</li>
+        </ul>
+        <a class="link-arrow" href="https://demo.bravebroker.cz/">Ukázka webu makléře <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+    <div class="parts-note">
+      <svg width="20" height="20" aria-hidden="true" style="flex:none;margin-top:2px;color:var(--brave-white)"><use href="#i-info"/></svg>
+      <p>Používáte BRAVE Broker? Váš web funguje dál beze změny, jen teď patří pod BRAVE Reality. <span class="todo">[OVĚŘIT – podmínky pro stávající klienty Brokeru]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4 | CMS: pageImplementationSteps ===== -->
+<section id="jak-to-funguje" aria-labelledby="h-steps">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-steps">Jak začít s <span class="accent">BRAVE Reality</span></h2>
+      <p>Systém běží v prohlížeči na počítači, tabletu i telefonu. Nic neinstalujete.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="num" aria-hidden="true">01</span><div><h3>Založíte účet</h3><p>Vyplníte název kanceláře a kontakt. Po ověření e-mailu běží 14denní zkouška. V systému najdete ukázková data na proklikání.</p></div></li>
+      <li class="step"><span class="num" aria-hidden="true">02</span><div><h3>Převedeme vaše data</h3><p>Zakázky, nemovitosti, kontakty a fotky přeneseme z dosavadního systému nebo z Excelu. Obvykle do jednoho dne od předání dat.</p></div></li>
+      <li class="step"><span class="num" aria-hidden="true">03</span><div><h3>Makléři začnou pracovat</h3><p>Nemovitost založí z fotek a diktátu, systém doplní popis a navrhne pořadí fotek. Úkoly a připomínky vznikají samy.</p></div></li>
+      <li class="step"><span class="num" aria-hidden="true">04</span><div><h3>Přidáte web</h3><p>Pokud chcete, připravíme web kanceláře nebo web makléře. Nabídky na něm budou ze stejných dat jako v systému.</p></div></li>
+    </ol>
+    <div class="steps-cta"><a class="btn btn--primary" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== 5 | CMS: pageFeaturesModules (rozšířeno o štítek stavu a odkaz na modul) ===== -->
+<section id="funkce" aria-labelledby="h-features">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-features">Co systém <span class="accent">udělá za vás</span></h2>
+      <p>U každé funkce uvádíme, v jakém je stavu. Detail najdete na stránce modulu.</p>
+    </div>
+    <div class="legend" aria-label="Vysvětlivky štítků">
+      <div><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span> běží naostro</div>
+      <div><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span> ověřujeme s prvními kancelářemi</div>
+      <div><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span> ve vývoji</div>
+    </div>
+    <div class="features">
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-board"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span></div></div>
+        <h3>Zakázky na nástěnce</h3>
+        <p>Každá zakázka má fáze od náboru po předání a systém ukáže, jaký krok je na řadě.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/zakazky">Modul Zakázky <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-match"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span></div></div>
+        <h3>Poptávky a párování</h3>
+        <p>Poptávku stačí napsat větou. Systém z ní vyčte lokalitu, dispozici i cenu a ohlásí nabídku, která sedí.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/poptavky">Modul Poptávky <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-spark"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span><span class="plan">za AI kredity</span></div></div>
+        <h3>AI pomocník</h3>
+        <p>Ráno shrne, co je dnes potřeba. Připraví text inzerátu a koncept e-mailu klientovi, vy ho jen schválíte.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/ai-agent">Modul AI agent <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span></div></div>
+        <h3>Jsem na prohlídce</h3>
+        <p>Na telefonu nafotíte a nadiktujete poznámky. Z nich vznikne zápis a úkoly. Měření půdorysu připravujeme.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/jsem-na-prohlidce">Modul Jsem na prohlídce <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-coins"/></svg></div><div class="badges"><span class="status status--ok"><svg aria-hidden="true"><use href="#i-ok"/></svg>Dostupné</span><span class="plan">tarif Kancelář</span></div></div>
+        <h3>Ekonomika a provize</h3>
+        <p>Čistý výsledek každé zakázky, rozdělení provize mezi makléře a kancelář a přehled výkonu týmu.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/ekonomika">Modul Ekonomika <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-map"/></svg></div><div class="badges"><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></div></div>
+        <h3>Katastr a odhad ceny</h3>
+        <p>Výpis z listu vlastnictví a odhad ceny z CEMAP a Valuo přímo u zakázky.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/katastr-a-lv">Modul Katastr a LV <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-door"/></svg></div><div class="badges"><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></div></div>
+        <h3>Klientská zóna</h3>
+        <p>Majitel nemovitosti uvidí, jak jeho zakázka postupuje, a stáhne si dokumenty sám.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/klientska-zona">Modul Klientská zóna <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="card feature">
+        <div class="top"><div class="icon"><svg aria-hidden="true"><use href="#i-sign"/></svg></div><div class="badges"><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></div></div>
+        <h3>Smlouvy a online podpis</h3>
+        <p>Smlouva podle vzoru vaší kanceláře a podpis rezervační smlouvy na dálku.</p>
+        <a class="link-arrow" href="https://agent.bravereality.cz/moduly/ai-smlouvy-a-online-podpis">Modul Smlouvy a podpis <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6 | CMS: pageIntegrations (místo log seznam se stavem) ===== -->
+<section id="napojeni" aria-labelledby="h-int">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-int">Napojení na portály, <span class="accent">katastr a účetnictví</span></h2>
+      <p>Uvádíme jen to, co běží, a u ostatního, kde jsme.</p>
+    </div>
+    <div class="int-groups">
+      <div class="card int-group">
+        <h3><span class="icon icon--sm"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>Realitní portály</h3>
+        <ul class="int-list">
+          <li><span class="name">Sreality.cz<small>v testovacím režimu</small></span><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></li>
+          <li><span class="name">iDNES Reality</span><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></li>
+          <li><span class="name">Reality.cz</span><span class="status status--soon"><svg aria-hidden="true"><use href="#i-soon"/></svg>Připravujeme</span></li>
+          <li><span class="name">Vlastní web kanceláře a makléře</span><span class="status status--todo">[STAV – ověří produkt]</span></li>
+        </ul>
+      </div>
+      <div class="card int-group">
+        <h3><span class="icon icon--sm"><svg aria-hidden="true"><use href="#i-doc"/></svg></span>Registry a odhady</h3>
+        <ul class="int-list">
+          <li><span class="name">Katastr nemovitostí<small>výpis LV</small></span><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></li>
+          <li><span class="name">CEMAP</span><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></li>
+          <li><span class="name">Valuo</span><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></li>
+        </ul>
+      </div>
+      <div class="card int-group">
+        <h3><span class="icon icon--sm"><svg aria-hidden="true"><use href="#i-bank"/></svg></span>Účetnictví a banka</h3>
+        <ul class="int-list">
+          <li><span class="name">Pohoda, Money S3<small>export dat</small></span><span class="status status--todo">[STAV – ověří produkt]</span></li>
+          <li><span class="name">Bankovní účet<small>párování plateb</small></span><span class="status status--pilot"><svg aria-hidden="true"><use href="#i-pilot"/></svg>Pilot</span></li>
+        </ul>
+      </div>
+      <div class="card int-group">
+        <h3><span class="icon icon--sm"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>Pošta a kalendáře</h3>
+        <ul class="int-list">
+          <li><span class="name">Gmail, Outlook</span><span class="status status--todo">[STAV – ověří produkt]</span></li>
+          <li><span class="name">Google, Apple a Outlook kalendář</span><span class="status status--todo">[STAV – ověří produkt]</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7 | CMS: pageConnections (číslovaný seznam z /proc-brave-reality) ===== -->
+<section id="migrace" aria-labelledby="h-mig">
+  <div class="container"><div class="section-head">
+      <h2 id="h-mig">Přechod z jiného systému <span class="accent">uděláme za vás</span></h2>
+      <p>Převod dat je placená služba s individuální cenou podle rozsahu dat. Obvykle je hotový do jednoho dne od předání dat. <span class="todo">[OVĚŘIT – cena převodu, analýza navrhuje „zatím zdarma“]</span></p>
+    </div></div>
+  <div class="container migrate">
+    <div class="intro">
+      
+      <p>Data umíme převést z těchto systémů:</p>
+      <ul class="chips" aria-label="Systémy, ze kterých převádíme data">
+        <li class="chip">Realman</li><li class="chip">PoskiReal</li><li class="chip">Urbium</li><li class="chip">Igluu</li><li class="chip">RealPad</li><li class="chip">Excel a CSV</li>
+      </ul>
+      <div class="btn-row" style="margin-top:32px"><a class="btn btn--ghost" href="#kontakt">Domluvit převod dat</a></div>
+    </div>
+    <ol class="numbered">
+      <li><span class="n" aria-hidden="true">1</span><div><strong>Pošlete nám export</strong>Ze současného systému nebo tabulku. Pomůžeme, jak export získat.</div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><strong>Namapujeme pole a ohlídáme duplicity</strong>Nemovitosti, zakázky, kontakty, dokumenty a fotky.</div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><strong>Zkontrolujete výsledek</strong>Ukázková data smažete jedním tlačítkem a pracujete se svými.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 8 | CMS: pageSimplePricing + pageExtensionsPricing (ceny jsou ZÁSTUPNÉ) ===== -->
+<section id="cenik" aria-labelledby="h-price">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-price">Ceník <span class="accent">BRAVE Reality</span></h2>
+      <p>Systém platíte měsíčně, web je doplněk. Prvních 14 dní zkoušíte zdarma a bez platební karty. Ceny jsou bez DPH.</p>
+    </div>
+    <div class="pricing">
+      <article class="card price-card">
+        <h3>Makléř</h3>
+        <p class="for">Pro samostatného makléře na vlastní IČO</p>
+        <p class="price"><span class="todo">[CENA – doplní klient]</span> <small>/ měsíc bez DPH</small></p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Zakázky, poptávky, úkoly a kalendář</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Jsem na prohlídce a Lovec nabídek</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI kredity v ceně <span class="todo">[POČET]</span></li>
+        </ul>
+        <a class="btn btn--primary" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a>
+      </article>
+      <article class="card price-card price-card--featured">
+        <h3>Kancelář</h3>
+        <p class="for">Pro realitní kancelář s týmem</p>
+        <p class="price"><span class="todo">[CENA – doplní klient]</span> <small>/ měsíc bez DPH</small></p>
+        <p class="for">+ <span class="todo">[CENA]</span> za každého dalšího uživatele, s množstevní slevou</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vše z tarifu Makléř</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ekonomika, provize, reporting a analytika</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Dokumenty a cenová mapa</li>
+        </ul>
+        <a class="btn btn--primary" href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet 14 dní zdarma</a>
+      </article>
+      <article class="card price-card">
+        <h3>Sítě a franšízy</h3>
+        <p class="for">Pro velké týmy, pobočky a franšízy</p>
+        <p class="price">Individuální cena</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pobočky pod jedním účtem</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Centrální správa provizí</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Nastavení na míru s naším týmem</li>
+        </ul>
+        <a class="btn btn--ghost" href="#kontakt">Napište nám</a>
+      </article>
+    </div>
+    <div class="ext">
+      <table>
+        <caption>Web k systému</caption>
+        <thead><tr><th scope="col">Doplněk</th><th scope="col">Jednorázově</th><th scope="col">Měsíčně</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Web makléře<small style="display:block;color:var(--brave-gray-400);font-weight:400">dřív BRAVE Broker</small></th><td data-label="Jednorázově"><span class="todo">[CENA – doplní klient]</span></td><td data-label="Měsíčně"><span class="todo">[CENA – doplní klient]</span></td></tr>
+          <tr><th scope="row">Web kanceláře</th><td data-label="Jednorázově"><span class="todo">[CENA – doplní klient]</span></td><td data-label="Měsíčně"><span class="todo">[CENA – doplní klient]</span></td></tr>
+          <tr><th scope="row">Převod dat z jiného systému</th><td data-label="Jednorázově"><span class="todo">[CENA – doplní klient]</span></td><td data-label="Měsíčně">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pricing-foot">
+      <p>AI funkce se platí kredity podle skutečného použití.</p>
+      <a class="link-arrow" href="https://agent.bravereality.cz/#cenik">Celý ceník a kalkulačka <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9 | CMS: homepage-reference-extract ===== -->
+<section id="reference" aria-labelledby="h-ref">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-ref">Weby realitních kanceláří <span class="accent">na BRAVE Reality</span></h2>
+      <p>Projekty, které jsme postavili pro realitní kanceláře a sítě.</p>
+    </div>
+    <div class="refs">
+      <a class="ref" href="/reference/ac-real">
+        <div class="img"><img src="assets/ref-ac-real.png" width="452" height="440" loading="lazy" alt="Ukázka webu realitní kanceláře AC Real"></div>
+        <span class="kind">Realitní kancelář</span>
+        <h3>AC Real <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+        <p>Developerské projekty, kompletní grafika, marketing</p>
+      </a>
+      <a class="ref" href="/reference/reality-instyle">
+        <div class="img"><img src="assets/ref-reality-instyle.png" width="529" height="440" loading="lazy" alt="Ukázka webu realitní kanceláře Reality inStyle"></div>
+        <span class="kind">Realitní kancelář</span>
+        <h3>Reality inStyle <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+        <p>CRM integrace, developerský prodej</p>
+      </a>
+      <a class="ref" href="/reference/next-reality">
+        <div class="img"><img src="assets/ref-next-reality.png" width="609" height="440" loading="lazy" alt="Ukázka webu franšízové sítě NEXT REALITY"></div>
+        <span class="kind">Franšízová síť</span>
+        <h3>NEXT REALITY <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+        <p>Systémové řešení, vývoj na míru, automatizace</p>
+      </a>
+      <a class="ref" href="/reference/royal-reality-vision">
+        <div class="img"><img src="assets/ref-royal-reality-vision.png" width="585" height="440" loading="lazy" alt="Ukázka webu realitní kanceláře Royal Reality Vision"></div>
+        <span class="kind">Prémiová realitní kancelář</span>
+        <h3>Royal Reality Vision <svg aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+        <p>Originální design, CRM integrace</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10 | NOVÝ TYP SEKCE: pageFaq (akordeon details/summary, funguje bez JS) ===== -->
+<section id="otazky" aria-labelledby="h-faq">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="h-faq">Časté <span class="accent">otázky</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Co se stalo s BRAVE Broker?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>BRAVE Broker je teď součástí BRAVE Reality pod názvem web makléře. Stávající weby fungují dál. K webu si nově můžete přidat i systém pro práci s nabídkami a poptávkami.</p></div>
+      </details>
+      <details>
+        <summary>Musím mít web, abych mohl používat systém?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Ne. Systém funguje sám. Web kanceláře nebo web makléře si přidáte, až ho budete chtít.</p></div>
+      </details>
+      <details>
+        <summary>Potřebuji na zkoušku platební kartu?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Ne. Prvních 14 dní je zdarma a platební údaje nezadáváte.</p></div>
+      </details>
+      <details>
+        <summary>Co se stane po 14 dnech zdarma?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Vyberete si tarif a pokračujete se stejnými daty. Pokud tarif nevyberete, účet se zamkne a data držíme ještě 30 dní, abyste si je mohli stáhnout. <span class="todo">[OVĚŘIT – pravidlo 30 dní a způsob platby]</span></p></div>
+      </details>
+      <details>
+        <summary>Jak probíhá přechod z mého systému?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Pošlete nám export z dosavadního systému nebo tabulku. Data převedeme, obvykle do jednoho dne od jejich předání. Převod je placená služba s cenou podle rozsahu dat.</p></div>
+      </details>
+      <details>
+        <summary>Kde jsou naše data a můžeme si je stáhnout?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Data jsou na serverech v Evropské unii a patří vaší kanceláři. Export všech dat najdete v nastavení.</p></div>
+      </details>
+      <details>
+        <summary>Funguje to na mobilu?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <div class="answer"><p>Ano, systém běží v prohlížeči telefonu a na plochu si ho přidáte jako aplikaci. Samostatnou mobilní aplikaci připravujeme.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11 | CMS: homepage-contact-entity-banner + contact-form-block ===== -->
+<section id="kontakt" aria-labelledby="h-contact">
+  <div class="container">
+    <div class="contact-banner">
+      <div>
+        <h2 id="h-contact">Chcete systém vidět na vlastních zakázkách?</h2>
+        <p style="margin-top:16px">Ukážeme vám ho na schůzce a poradíme, jestli k němu potřebujete web. Odpovíme rychle a bez korporátní vaty.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:obchod@bravesystem.cz"><span>obchod@bravesystem.cz</span><span>Napsat e-mail</span></a>
+        <a href="tel:+420733785162"><span>+420 733 785 162</span><span>Zavolat</span></a>
+        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3YPHO0ogfg1dgO_dm6Bsux3kVEgK4qJllWKxg9vxyC70O3zIt_C-mRFT3H1lxbwAZU2e2nFOfD" target="_blank" rel="noopener"><span>Vybrat termín konzultace</span><span>Otevře kalendář</span></a>
+      </div>
+    </div>
+
+    <div class="form-block" id="contact-form">
+      <div class="intro">
+        <h2 id="h-form">Máte dotaz k BRAVE Reality?</h2>
+        <p>Napište nám a ozveme se do druhého pracovního dne.</p>
+        <img class="form-illu" src="assets/predani-klicu.webp" width="1200" height="586" loading="lazy" alt="">
+      </div>
+      <form novalidate aria-labelledby="h-form" id="rForm">
+        <div class="field">
+          <label for="f-zajem">O co máte zájem</label>
+          <select id="f-zajem" name="zajem">
+            <option value="">Nevybráno</option>
+            <option>Systém pro kancelář a makléře</option>
+            <option>Web kanceláře</option>
+            <option>Web makléře (dřív BRAVE Broker)</option>
+            <option>Systém i web</option>
+            <option>Řešení pro síť nebo franšízu</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-jmeno">Jméno a příjmení *</label>
+            <input id="f-jmeno" name="jmeno" autocomplete="name" required aria-describedby="e-jmeno">
+            <p class="err" id="e-jmeno" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg>Vyplňte prosím jméno.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail *</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+            <p class="err" id="e-email" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-alert"/></svg>Zadejte e-mail ve tvaru jmeno@domena.cz.</p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-tel">Telefon</label>
+            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="h-tel">
+            <p class="hint" id="h-tel">Nepovinné. Když ho uvedete, zavoláme dřív.</p>
+          </div>
+          <div class="field">
+            <label for="f-pocet">Počet makléřů</label>
+            <select id="f-pocet" name="pocet">
+              <option value="">Nevybráno</option><option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>51 a více</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-zprava">Vaše zpráva</label>
+          <textarea id="f-zprava" name="zprava"></textarea>
+        </div>
+        <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="gdpr">Údaje použijeme jen k odpovědi na váš dotaz. Více v <a href="/zpracovani-osobnich-udaju">zásadách zpracování osobních údajů</a>.</p>
+        <div><button class="btn btn--primary" type="submit">Odeslat dotaz <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        <div class="form-status form-status--ok" role="status" hidden id="f-ok"><svg aria-hidden="true" style="color:var(--brave-success-100)"><use href="#i-check"/></svg><span>Děkujeme, dotaz jsme přijali. Ozveme se do druhého pracovního dne.</span></div>
+        <div class="form-status form-status--err" role="alert" hidden id="f-err"><svg aria-hidden="true" style="color:var(--brave-error)"><use href="#i-alert"/></svg><span>Dotaz se nepodařilo odeslat. Zkuste to prosím znovu, nebo napište na <a href="mailto:obchod@bravesystem.cz">obchod@bravesystem.cz</a>.</span></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PATIČKA: globální šablona (sloupec Broker odstraněn) ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <nav aria-labelledby="ft-reality"><h2 id="ft-reality">Reality</h2>
+        <a href="/reality">BRAVE Reality</a><a href="/reality#co-obsahuje">Systém pro kancelář</a><a href="/proc-brave-reality">Web kanceláře</a><a href="/reality#pro-maklere">Web makléře</a><a href="/reality#cenik">Ceník</a><a href="https://agent.bravereality.cz/zalozit-kancelar">Vyzkoušet zdarma</a>
+      </nav>
+      <nav aria-labelledby="ft-dev"><h2 id="ft-dev">Development</h2>
+        <a href="/development">BRAVE Development</a><a href="/web-developerskeho-projektu">Web projektu</a><a href="/cenik-pro-developerske-projekty">Ceník</a>
+      </nav>
+      <nav aria-labelledby="ft-shop"><h2 id="ft-shop">Shop</h2>
+        <a href="/shop">BRAVE Shop</a><a href="/funkce-brave-shopu">Funkce shopu</a><a href="/cenik-brave-shop">Ceník</a>
+      </nav>
+      <nav aria-labelledby="ft-winery"><h2 id="ft-winery">Winery</h2>
+        <a href="/winery">BRAVE Winery</a><a href="/funkce-brave-winery">Funkce</a><a href="/cenik-winery">Ceník</a>
+      </nav>
+      <nav aria-labelledby="ft-rentor"><h2 id="ft-rentor">Rentor</h2>
+        <a href="/rentor">BRAVE Rentor</a><a href="/funkce-systemu">Funkce systému</a><a href="/cenik-rentor">Ceník</a>
+      </nav>
+      <nav aria-labelledby="ft-brave"><h2 id="ft-brave">BRAVE</h2>
+        <a href="/blog">Blog</a><a href="/reference">Reference</a><a href="/kontakty">Kontakty</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <img src="assets/brave-reality-horizontal.svg" width="176" height="14" alt="BRAVE Reality">
+      <nav aria-label="Právní informace"><a href="/zpracovani-osobnich-udaju">Ochrana soukromí</a><a href="/obchodnipodminky">Obchodní podmínky</a></nav>
+      <span>© 2026 BRAVE System</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Rozbalovací menu (mega menu, demo) – klávesnice: Enter/Space otevře, Escape zavře a vrátí fokus */
+(function () {
+  var toggles = document.querySelectorAll('[aria-controls^="dd-"]');
+  function closeAll(except) {
+    toggles.forEach(function (t) {
+      if (t === except) return;
+      t.setAttribute('aria-expanded', 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = true;
+    });
+  }
+  toggles.forEach(function (t) {
+    var panel = document.getElementById(t.getAttribute('aria-controls'));
+    t.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = t.getAttribute('aria-expanded') === 'true';
+      closeAll(t);
+      t.setAttribute('aria-expanded', String(!open));
+      panel.hidden = open;
+    });
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); t.focus(); } });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) closeAll(); });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.dropdown')) closeAll(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+
+  /* Off-canvas */
+  var oc = document.getElementById('offcanvas');
+  var openBtn = document.querySelector('.burger[aria-controls="offcanvas"]');
+  var closeBtn = oc.querySelector('[data-close]');
+  function setOc(open) {
+    oc.hidden = !open; openBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    (open ? closeBtn : openBtn).focus();
+  }
+  openBtn.addEventListener('click', function () { setOc(true); });
+  closeBtn.addEventListener('click', function () { setOc(false); });
+  oc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setOc(false);
+    if (e.key === 'Tab') { /* fokus zůstává v menu */
+      var f = oc.querySelectorAll('a, button'); var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  oc.addEventListener('click', function (e) { if (e.target.closest('a')) setOc(false); });
+
+  /* Formulář: validace, stavy odesílání / úspěch / chyba.
+     V CMS napojit na stávající odeslání contact-form-block; zde se odeslání jen simuluje.
+     Pro ukázku chybového stavu otevřete stránku s #chyba v adrese. */
+  var form = document.getElementById('rForm');
+  var ok = document.getElementById('f-ok'), err = document.getElementById('f-err');
+  function check(input, errEl, valid) {
+    input.setAttribute('aria-invalid', String(!valid)); errEl.hidden = valid; return valid;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); ok.hidden = true; err.hidden = true;
+    var n = document.getElementById('f-jmeno'), m = document.getElementById('f-email');
+    var v1 = check(n, document.getElementById('e-jmeno'), n.value.trim().length > 1);
+    var v2 = check(m, document.getElementById('e-email'), /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim()));
+    if (!v1) { n.focus(); return; } if (!v2) { m.focus(); return; }
+    if (form.web.value) return; /* past na roboty */
+    var btn = form.querySelector('button[type=submit]');
+    btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.firstChild.textContent = 'Odesílám… ';
+    setTimeout(function () {
+      btn.removeAttribute('aria-busy'); btn.disabled = false; btn.firstChild.textContent = 'Odeslat dotaz ';
+      if (location.hash === '#chyba') { err.hidden = false; } else { ok.hidden = false; form.reset(); }
+    }, 800);
+  });
+})();
+</script>
+<nav class="ver" aria-label="Verze návrhu"><a href="reality.html" aria-current="page">Verze 1</a><a href="v2/index.html">Verze 2</a></nav>
+</body>
+</html>

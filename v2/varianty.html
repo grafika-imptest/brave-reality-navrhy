@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BRAVE Reality, verze 2: výběr hero pro paralaxový web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root {
+  --brand-100:#5C6EE2; --brand-200:#404EA7; --brand-300:#2C314E;
+  --white:#FDFDFD; --bg:#0F0F0F; --g950:#161616; --g800:#262626; --g700:#353535; --g400:#9A9A9A; --g300:#BDBDBD;
+  --r-l:8px; --r-xl:12px; --r-round:9999px;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font-family: "Space Grotesk", system-ui, sans-serif; letter-spacing: 0; background: var(--bg); color: var(--white); font-size: 16px; line-height: 24px; }
+main { max-width: 1440px; margin: 0 auto; padding: 64px 24px 120px; }
+h1 { font-size: 40px; line-height: 48px; }
+.lead { margin-top: 16px; max-width: 800px; color: var(--g300); }
+.variants { display: grid; gap: 64px; margin-top: 56px; }
+figure { margin: 0; display: grid; gap: 24px; }
+figure img { width: 100%; height: auto; display: block; border-radius: var(--r-xl); border: 2px solid var(--g800); }
+.label { display: inline-flex; align-items: center; min-height: 32px; padding: 0 16px; border-radius: var(--r-round); background: var(--brand-200); color: var(--white); font-weight: 700; font-size: 14px; }
+figcaption { display: grid; gap: 12px; }
+figcaption h2 { font-size: 28px; line-height: 36px; }
+figcaption p { color: var(--g300); max-width: 880px; }
+figcaption ul { color: var(--g300); padding-left: 20px; display: grid; gap: 4px; }
+figcaption a { color: var(--white); text-decoration-color: var(--brand-100); text-underline-offset: 4px; }
+.extra { margin-top: 64px; padding-top: 32px; border-top: 2px solid var(--g800); }
+.extra img { max-width: 640px; }
+.ver { position: fixed; left: 16px; bottom: 16px; z-index: 90; display: flex; gap: 4px; padding: 4px; border-radius: var(--r-round); background: var(--g950); border: 2px solid var(--g700); }
+.ver a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 16px; border-radius: var(--r-round); font-size: 14px; line-height: 20px; font-weight: 700; color: var(--g300); text-decoration: none; }
+.ver a:hover { color: var(--white); }
+.ver a[aria-current="page"] { background: var(--brand-200); color: var(--white); }
+a:focus-visible { outline: 2px solid var(--brand-100); outline-offset: 2px; }
+@media (min-width: 1280px) { main { padding: 96px 48px 120px; } h1 { font-size: 48px; line-height: 56px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Verze 2: paralaxový web. Vyberte hero.</h1>
+  <p class="lead">Tři směry pro úvodní obrazovku, z nich se postaví celá paralaxová verze. Obrázky vygeneroval Nano Banana 3 v Magnificu, varianta C je složená v prohlížeči ze tří vrstev a skutečného screenshotu systému. Texty jsou stejné jako ve verzi 1.</p>
+
+  <div class="variants">
+    <figure>
+      <img src="varianty/a-navrh.webp" width="1920" height="1080" alt="Varianta A: pohled z kanceláře přes prosklenou stěnu na pražské střechy za soumraku, přes oblohu velký nápis BRAVE Reality">
+      <figcaption>
+        <span class="label">Varianta A</span>
+        <h2>Okno do města za soumraku</h2>
+        <p>Tmavá, kinematografická. Inspirace: Deepfrost (průchod domem přes okna) a playinteractive.it. Při scrollu kamera projde oknem nad střechy a v dalších scénách se dívá do bytů, které makléř prodává.</p>
+        <ul>
+          <li>Vrstvy: obloha a střechy, rám okna, stůl s notebookem a klíči.</li>
+          <li>Velký nápis leží mezi oblohou a rámem okna, rám ho při pohybu zakrývá.</li>
+          <li>Nejblíž stávající tmavé verzi 1 a webu bravesystem.cz.</li>
+        </ul>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="varianty/b-navrh.webp" width="1920" height="1080" alt="Varianta B: světlá studiová scéna, bílý model domu a klíč s fialovou visačkou před velkým tmavým nápisem REALITY">
+      <figcaption>
+        <span class="label">Varianta B</span>
+        <h2>Model domu ve studiu</h2>
+        <p>Světlá, produktová. Inspirace: Maison Crumb a Kernel (předmět, který se při scrollu skládá a otáčí). Model domu se rozloží na části, které odpovídají systému, webu kanceláře a webu makléře.</p>
+        <ul>
+          <li>Vrstvy: papírové pozadí, nápis REALITY, model domu, padající klíč.</li>
+          <li>Dům překrývá písmena, klíč letí nejrychleji.</li>
+          <li>Jediná světlá varianta. Na bravesystem.cz by působila jako výjimka.</li>
+        </ul>
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="varianty/c-navrh.webp" width="1920" height="1080" alt="Varianta C: české městečko v kopcích za večera, nad ním okno systému BRAVE Reality, zpředu louka a bříza">
+      <figcaption>
+        <span class="label">Varianta C</span>
+        <h2>Systém v krajině</h2>
+        <p>Klidná, s důrazem na skutečný produkt. Inspirace: hedgerow od @tobiadonadon_ (aplikace v krajině, příroda ji překrývá). Při scrollu se střídají kapitoly s jednotlivými moduly a krajina se mění podle toho, kde makléř zrovna je.</p>
+        <ul>
+          <li>Vrstvy: obloha s městečkem, skutečný screenshot systému, louka a bříza v popředí.</li>
+          <li>Jako jediná ukazuje produkt hned na první obrazovce. Screenshot má zatím vínový akcent, chce to snímky v barvě Reality.</li>
+          <li><a href="varianty/c.html">Otevřít živou kompozici</a></li>
+        </ul>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="extra">
+    <p class="lead">Navíc, nedoporučuji: budova s nápisem. Nápis vyšel před budovou, takže chybí hloubka.</p>
+    <img src="varianty/navic-budova.webp" width="1920" height="1080" loading="lazy" alt="Vyřazená varianta: bytový dům za soumraku s nápisem BRAVE REALITY">
+  </div>
+</main>
+<nav class="ver" aria-label="Verze návrhu"><a href="../reality.html">Verze 1</a><a href="index.html" aria-current="page">Verze 2</a></nav>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poptávky · BRAVE Reality agent (návrh UI)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.filters{display:flex;gap:12px;align-items:center;margin:16px 0}
+.filters .search{max-width:none;flex:1}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r12);overflow:hidden}
+.lh,.lr{display:grid;grid-template-columns:minmax(200px,1.1fr) minmax(220px,1.6fr) 120px 140px 132px;gap:16px;align-items:center;padding:12px 20px}
+.lh{font-size:12px;line-height:16px;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line-2);background:var(--bg)}
+.lr{border-top:1px solid var(--line-2)}
+.lh + .lr{border-top:0}
+.lr:hover{background:#FAFBFD}
+.lr[hidden]{display:none}
+.who{display:flex;gap:12px;align-items:center;min-width:0}
+.who b{display:block;font-weight:500}
+.who small{display:block;font-size:12px;line-height:16px;color:var(--mute)}
+.need{min-width:0}
+.need p{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.need .match{margin-top:4px;font-size:12px;line-height:16px;color:var(--a-fill);font-weight:500;display:inline-flex;gap:4px;align-items:center}
+.state{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.state small{font-size:12px;line-height:16px}
+.acts{display:flex;gap:4px;justify-content:flex-end}
+.unassigned{color:var(--mute);font-size:12px;line-height:16px;display:inline-flex;align-items:center;gap:4px}
+.owner{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px}
+.owner .av{width:24px;height:24px;font-size:10px}
+.selectbtn{height:32px;padding:0 8px;border:1px dashed var(--line);border-radius:var(--r4);color:var(--mute);font-size:12px;display:inline-flex;align-items:center;gap:4px}
+.selectbtn:hover{border-color:var(--a);color:var(--a-fill)}
+.agentbar{margin-bottom:24px}
+@media (max-width:1100px){.lh{display:none}.lr{grid-template-columns:1fr auto;grid-template-areas:"who acts" "need need" "st ow"}.lr .who{grid-area:who}.lr .need{grid-area:need}.lr .state{grid-area:st}.lr .ow{grid-area:ow}.lr .acts{grid-area:acts}}
+@media (max-width:599px){.filters{flex-wrap:wrap}.acts .btn--s span{display:none}}
+</style>
+</head>
+<body data-page="poptavky">
+<main class="main" id="obsah">
+  <div class="pagehead">
+    <div class="pagehead__t">
+      <h1 class="h1">Poptávky</h1>
+      <p class="sub">180 otevřených · 0 mých</p>
+    </div>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Pohled"><button aria-pressed="true">Seznam</button><button aria-pressed="false" data-view="tabulka">Tabulka</button><button aria-pressed="false" data-view="kanban">Kanban</button></div>
+      <button class="btn btn--p" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-plus"/></svg>Zapsat poptávku</button>
+    </div>
+  </div>
+
+  <!-- návrh agenta k téhle obrazovce -->
+  <section class="agent agentbar" aria-label="Návrh agenta" data-s="data">
+    <div class="agent__img"><img data-pose="strez" alt=""></div>
+    <div class="agent__body">
+      <div class="agent__who"><b data-agent-name></b> si všiml</div>
+      <div class="agent__t">3 poptávky nemá nikdo přiřazené už přes 100 dní</div>
+      <div class="agent__why">Navrhuji je rozdělit podle oblasti: Brno (Zuzana Pospíšilová, Hana Vlčková) → Petr Husnaj, Vysočina (Marie Hrubá) → Martin Horák. Dvě z nich jsou horké.</div>
+      <div class="agent__acts"><button class="btn btn--p btn--sm" data-prop="prijmout">Přiřadit takhle</button><button class="btn btn--s btn--sm" data-prop="upravit">Upravit</button><button class="btn btn--g btn--sm" data-prop="zamitnout">Teď ne</button></div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Fronty" data-for="#seznam">
+    <button role="tab" aria-selected="false" data-filter="">Vše <span class="c">377</span></button>
+    <button role="tab" aria-selected="true" data-filter="otevrene">Otevřené <span class="c">180</span></button>
+    <button role="tab" aria-selected="false" data-filter="neprirazene">Nepřiřazené <span class="c">3</span></button>
+    <button role="tab" aria-selected="false" data-filter="bezreakce">Bez reakce přes 24 h <span class="c">14</span></button>
+    <button role="tab" aria-selected="false" data-filter="horke">Horké <span class="c">15</span></button>
+    <button role="tab" aria-selected="false" data-filter="uzavrene">Uzavřené <span class="c">197</span></button>
+  </div>
+
+  <div class="filters">
+    <label class="search"><svg class="ic"><use href="ikony.svg#i-search"/></svg><span class="sr">Hledat v poptávkách</span><input type="search" placeholder="Napište, koho hledáte, třeba „byt 3+kk Brno“" data-search-for="#seznam"></label>
+    <button class="btn btn--s" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-target"/></svg>Hledat chytře</button>
+    <button class="btn btn--s" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-sliders"/></svg>Filtr a řazení</button>
+  </div>
+
+  <div class="list" id="seznam" data-s="data">
+    <div class="lh"><span>Kontakt</span><span>Co hledá / říká</span><span>Teplota</span><span>Makléř</span><span></span></div>
+
+    <div class="lr" data-f="otevrene neprirazene bezreakce">
+      <div class="who"><span class="av">ZP</span><span><b>Zuzana Pospíšilová</b><small>Kupující · web · před 103 dny</small></span></div>
+      <div class="need"><p>Hledá byt 3+kk v Brně</p><a class="match" href="zakazky.html"><svg class="ic ic-16"><use href="ikony.svg#i-layers"/></svg>42 nabídek sedí</a></div>
+      <div class="state"><span class="tag tag--warm">Vlažná 65</span><small class="late">bez reakce 103 dní</small></div>
+      <div class="ow"><button class="selectbtn" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-user"/></svg>Přiřadit</button></div>
+      <div class="acts"><button class="btn btn--s btn--sm" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-phone"/></svg><span>Kontaktovat</span></button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </div>
+
+    <div class="lr" data-f="otevrene neprirazene bezreakce horke">
+      <div class="who"><span class="av">MH</span><span><b>Marie Hrubá</b><small>Prodávající · web · před 103 dny</small></span></div>
+      <div class="need"><p>„Chci prodat chalupu na Vysočině, děláte i mimo Brno?“</p></div>
+      <div class="state"><span class="tag tag--hot">Horká 73</span><small class="late">bez reakce 103 dní</small></div>
+      <div class="ow"><button class="selectbtn" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-user"/></svg>Přiřadit</button></div>
+      <div class="acts"><button class="btn btn--s btn--sm" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-phone"/></svg><span>Kontaktovat</span></button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </div>
+
+    <div class="lr" data-f="otevrene neprirazene bezreakce horke">
+      <div class="who"><span class="av">HV</span><span><b>Hana Vlčková</b><small>Prodávající · doporučení · před 104 dny</small></span></div>
+      <div class="need"><p>„Doporučila mě paní Novotná. Chci prodat byt 2+kk v Bohunicích, potřebovala bych odhad ceny.“</p></div>
+      <div class="state"><span class="tag tag--hot">Horká 93</span><small class="late">bez reakce 104 dní</small></div>
+      <div class="ow"><button class="selectbtn" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-user"/></svg>Přiřadit</button></div>
+      <div class="acts"><button class="btn btn--s btn--sm" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-phone"/></svg><span>Kontaktovat</span></button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </div>
+
+    <div class="lr" data-f="otevrene">
+      <div class="who"><span class="av">EH</span><span><b>Eva Horáková</b><small>Prodávající · ručně · 19. 11. 2026</small></span></div>
+      <div class="need"><p>Zapsáno ručně na pobočce, čeká na první schůzku.</p></div>
+      <div class="state"><span class="tag tag--a">Nová</span><small class="mute">kontaktována včera</small></div>
+      <div class="ow owner"><span class="av">KV</span>Kristýna Vališová</div>
+      <div class="acts"><button class="btn btn--s btn--sm" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-phone"/></svg><span>Kontaktovat</span></button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </div>
+
+    <div class="lr" data-f="otevrene">
+      <div class="who"><span class="av">AK</span><span><b>Adam Kupka</b><small>Kupující · 19. 11. 2026</small></span></div>
+      <div class="need"><p>Hledá rodinný dům se zahradou do 30 minut od Brna</p><a class="match" href="zakazky.html"><svg class="ic ic-16"><use href="ikony.svg#i-layers"/></svg>6 nabídek sedí</a></div>
+      <div class="state"><span class="tag tag--warm">Vlažná 58</span><small class="mute">odpověď před 2 dny</small></div>
+      <div class="ow owner"><span class="av">KV</span>Kristýna Vališová</div>
+      <div class="acts"><button class="btn btn--s btn--sm" data-todo><svg class="ic ic-16"><use href="ikony.svg#i-phone"/></svg><span>Kontaktovat</span></button><button class="iconbtn" aria-label="Další akce" data-todo><svg class="ic"><use href="ikony.svg#i-more-horizontal"/></svg></button></div>
+    </div>
+
+    <div class="lr" data-f="uzavrene">
+      <div class="who"><span class="av">MK</span><span><b>Martin Kolář</b><small>Prodávající · Slovanská 584/45, Plzeň</small></span></div>
+      <div class="need"><p>Převedeno na zakázku – prodej bytu.</p></div>
+      <div class="state"><span class="tag tag--ok">Uzavřená</span><small class="mute">vznikla zakázka</small></div>
+      <div class="ow owner"><span class="av">PH</span>Petr Husnaj</div>
+      <div class="acts"><a class="btn btn--s btn--sm" href="zakazky.html"><svg class="ic ic-16"><use href="ikony.svg#i-briefcase"/></svg><span>Zakázka</span></a></div>
+    </div>
+  </div>
+  <div id="seznam-empty" class="list" hidden><div class="mascot-empty"><img data-pose="ceka" alt=""><div class="h3">Nic takového jsem nenašel</div><p>Zkus jiný výraz nebo jinou frontu. Hledám ve jménech, poznámkách i v tom, co klient napsal.</p></div></div>
+
+  <div class="list" data-s="nacitani" aria-busy="true"><div class="card__b"><div class="sk" style="height:56px;margin-bottom:12px"></div><div class="sk" style="height:56px;margin-bottom:12px"></div><div class="sk" style="height:56px;margin-bottom:12px"></div><div class="sk" style="height:56px"></div></div></div>
+  <div class="list" data-s="prazdno"><div class="mascot-empty"><img data-pose="ceka" alt=""><div class="h3">Zatím žádná poptávka</div><p>Poptávky z webu kanceláře a z portálů sem dorazí samy. První můžeš zapsat i ručně.</p><button class="btn btn--p btn--sm" data-todo>Zapsat poptávku</button></div></div>
+  <div class="list" data-s="chyba"><div class="err"><svg class="ic"><use href="ikony.svg#i-alert-triangle"/></svg><div><p><b>Poptávky se nepodařilo načíst.</b></p><p class="mute">Server neodpověděl do 10 sekund. Nic se neztratilo.</p><button class="btn btn--s btn--sm" style="margin-top:8px" data-retry>Zkusit znovu</button></div></div></div>
+</main>
+<script src="app.js"></script>
+<script>applyFilter('#seznam','otevrene');</script>
+</body>
+</html>
