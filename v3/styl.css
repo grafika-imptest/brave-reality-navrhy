@@ -26,6 +26,8 @@ ul,ol{list-style:none}
 
 /* typografie: jedna škála, velké sebevědomé titulky */
 .disp{font-size:clamp(48px,6.4vw,104px);line-height:.95;font-weight:700;letter-spacing:-.04em}
+.hero .disp{font-size:clamp(44px,6vw,104px)}
+@media (max-width:1100px){.hero .disp{font-size:clamp(44px,8vw,88px)}}
 .h2{font-size:clamp(36px,4.6vw,72px);line-height:1;font-weight:700;letter-spacing:-.035em}
 .h3{font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.01em}
 .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--mute);max-width:40ch}
@@ -38,7 +40,7 @@ ul,ol{list-style:none}
 .kick::before{content:"";width:24px;height:2px;background:var(--a)}
 .dark .kick{color:var(--on-ink-mute)}
 /* řádky titulku vyjíždějí zpod masky */
-.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .ln>span{display:block;will-change:transform}
 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .wd>span{display:inline-block}
@@ -59,8 +61,8 @@ ul,ol{list-style:none}
 /* hlavička */
 .hdr{position:fixed;inset:0 0 auto;z-index:100;transition:background .3s,box-shadow .3s,color .3s;color:#fff}
 .hdr .w{display:flex;align-items:center;gap:32px;height:72px}
-.hdr__logo{display:block;width:160px;flex:none}
-.hdr__logo img{width:160px;height:16px}
+.hdr__logo{display:block;width:240px;flex:none}
+.hdr__logo img{width:240px;height:24px}
 .hdr__logo .lg-d{display:none}
 .hdr nav{display:flex;gap:4px;margin-left:auto}
 .hdr nav a{font-size:15px;font-weight:500;text-decoration:none;padding:8px 12px;border-radius:var(--rr);opacity:.85}
@@ -83,9 +85,7 @@ ul,ol{list-style:none}
 .layer{position:absolute;inset:0;will-change:transform;pointer-events:none}
 .layer>*{pointer-events:auto}
 /* zadní plán: půdorys bytu, kreslený linkou */
-.plan{position:absolute;inset:-8% -20% -8% -12%;width:132%;height:116%;color:rgba(163,174,245,.22)}
-.plan path,.plan rect,.plan line{stroke:currentColor;stroke-width:1.5;fill:none;vector-effect:non-scaling-stroke}
-.plan .dim{stroke-dasharray:4 6}
+.plan{position:absolute;inset:-50%;margin:auto;width:min(118%,820px);height:auto;aspect-ratio:1600/1572;max-width:none;opacity:.3;pointer-events:none;user-select:none}
 /* plovoucí karty z aplikace */
 .fc{position:absolute;background:var(--card);color:var(--ink);border-radius:var(--r12);box-shadow:0 24px 48px -16px rgba(10,12,30,.55),0 2px 6px rgba(10,12,30,.2);padding:16px;font-size:14px;line-height:20px}
 .fc small{display:block;font-size:12px;line-height:16px;color:var(--mute)}
@@ -358,6 +358,8 @@ ul,ol{list-style:none}
 }
 @media (max-width:640px){
   .hero{padding-top:104px}
+  .hdr__logo,.hdr__logo img{width:190px}
+  .hdr__logo img{height:19px}
   .hdr:not(.is-solid){background:var(--ink)}
   .scene{height:480px;margin:0}
   .fc--lead{display:none}
