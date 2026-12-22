@@ -254,7 +254,6 @@ ul,ol{list-style:none}
 .tier--main .tier__price{border-color:var(--ink-line)}
 .tier--main .tier__price b{color:#fff}
 .tier--main li .ic{color:#A3AEF5}
-.tier--main .tag{background:var(--a);color:#fff;align-self:flex-start}
 .fill{display:inline-block;font-size:13px;font-weight:700;color:var(--warn);border:1px dashed currentColor;border-radius:var(--r4);padding:2px 8px;vertical-align:middle}
 .tier--main .fill{color:#FFD58A}
 .price__note{margin-top:32px;color:var(--mute);font-size:15px;max-width:80ch}
